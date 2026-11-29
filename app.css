@@ -6258,3 +6258,30 @@ body:has(.shop-detail.is-open) .next-step { display: block !important; z-index: 
 /* ===== 通天殿：供位从 5 个改成 3 个（居中，略放大） ===== */
 .tongtian-scene__slot { width: 20% !important; }
 .tongtian-scene__slot img { inset: -12% !important; width: 124% !important; height: 124% !important; }
+
+/* ===== 碑林擦碑：脏污层改成 canvas（iOS 上不再每帧重绘 SVG 滤镜/遮罩） ===== */
+.beilin-scene__dirty-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ===== iOS 专项：把大面积模糊层提到独立合成层，避免和视频/动画一起每帧重绘 ===== */
+@supports (-webkit-touch-callout: none) {
+  .beilin-scene__bg,
+  .gate-photo__bg,
+  .bagua-photo__bg,
+  .pray-page__bg,
+  .tongtian-scene__bg,
+  .beilin-hall__bg,
+  .market-painted::before,
+  .inner-painted::before,
+  .act--3 .inner3d::before,
+  .clay-shop::before {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .beilin-scene__dirty-cv { will-change: transform; }
+  .intro-video__video, .market2d__img, .inner2d__video {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+  }
+}

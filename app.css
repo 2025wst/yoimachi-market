@@ -6428,3 +6428,7 @@ html.is-ios .far-roofs { filter: none !important; }
 @media (max-width: 900px) {
   .beilin-scene__rag { width: 88px !important; height: 88px !important; }
 }
+
+/* 统天殿新背景：供品落地阴影，避免"悬浮"观感 */
+.tongtian-scene__slot img { filter: drop-shadow(0 10px 14px rgba(50,24,0,.45)); }
+.tongtian-scene__slot.is-filled { border-color: rgba(255,226,170,.45); }

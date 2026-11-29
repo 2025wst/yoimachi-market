@@ -345,6 +345,8 @@
           mv.preload = 'auto';
           var wantSrc = preferLowVideo() ? lowSrcOf(mv.dataset.src) : mv.dataset.src;
           mv.setAttribute('src', wantSrc);
+        } else {
+          mv.preload = 'auto';
         }
         if (!mv.__fadeHooked) {
           mv.__fadeHooked = true;
@@ -706,6 +708,16 @@
       }, i * 400);
     });
   }
+  // 开场动画播放期间，把第一街道视频先缓冲好：等动画结束进街时视频已经就绪
+  function preloadNextStreetVideo() {
+    try {
+      var mv = document.getElementById('market2dImg');
+      if (!mv || mv.tagName !== 'VIDEO' || mv.getAttribute('src')) return;
+      if (!mv.getAttribute('poster') && mv.dataset.poster) mv.setAttribute('poster', mv.dataset.poster);
+      mv.preload = 'auto';
+      mv.setAttribute('src', preferLowVideo() ? lowSrcOf(mv.dataset.src) : mv.dataset.src);
+    } catch (e) {}
+  }
   function playIntroVideo() {
     // 只有网络快（4G 及以上）才提前预取，慢网不抢带宽
     try {
@@ -736,6 +748,9 @@
     });
     // 绝对兜底：网络特别慢时最多等 15 秒，避免一直停在动画页
     setTimeout(finish, 15000);
+    v.addEventListener('playing', function () {
+      setTimeout(preloadNextStreetVideo, 1200);
+    }, { once: true });
     var p = v.play();
     if (p && p.catch) p.catch(function () {});
   }

@@ -1467,7 +1467,7 @@
         sfx.tick();
         setTimeout(function () {
           taiji.classList.remove('is-spinning');
-          if (has('bagua')) { openBaguaQuiz(); } else { openBaguaIntro(); }
+          if (has('bagua')) { toast('八卦坛已通关 · 卦象已收'); } else { openBaguaIntro(); }
         }, 620);
       });
       bp.dataset.bound = '1';

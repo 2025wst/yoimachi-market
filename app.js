@@ -341,6 +341,12 @@
           mv.preload = 'auto';
           mv.setAttribute('src', mv.dataset.src);
         }
+        if (!mv.__fadeHooked) {
+          mv.__fadeHooked = true;
+          var mBox = document.getElementById('market2d');
+          mv.addEventListener('playing', function () { if (mBox) mBox.classList.add('is-playing'); });
+          mv.addEventListener('waiting', function () { if (mBox) mBox.classList.remove('is-playing'); });
+        }
         try {
           var mp = mv.play();
           if (mp && mp.catch) mp.catch(function () { armVideoRetry(mv); });
@@ -696,6 +702,12 @@
     });
   }
   function playIntroVideo() {
+    // 只有网络快（4G 及以上）才提前预取，慢网不抢带宽
+    try {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      var fast = !conn || conn.effectiveType === '4g' || conn.effectiveType === '5g' || (conn.downlink && conn.downlink >= 4);
+      if (fast && typeof prefetchStreetVideos === 'function') prefetchStreetVideos();
+    } catch (e) {}
     var ov = document.createElement('div');
     ov.className = 'intro-video';
     // 带海报：网络慢时先显示第一帧，不会黑屏

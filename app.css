@@ -6291,3 +6291,17 @@ html.is-ios * {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+/* ===== 第一街道：静态海报垫底，视频就绪后淡入，避免「先静态、过一会儿才动」的突兀感 ===== */
+.market2d { position: absolute; inset: 0; }
+.market2d__poster {
+  position: absolute; inset: -2%; width: 104%; height: 104%;
+  object-fit: cover; object-position: center 54%;
+  display: block; z-index: 0; transition: opacity .5s ease;
+}
+#market3d video.market2d__img,
+.market2d video.market2d__img {
+  opacity: 0; transition: opacity .5s ease; z-index: 1;
+}
+.market2d.is-playing video.market2d__img { opacity: 1; }
+.market2d.is-playing .market2d__poster { opacity: 0; }

@@ -1598,7 +1598,7 @@
         '<h3 class="bagua-intro__title">一画开天</h3>' +
         '<p class="bagua-intro__text">伏羲八卦坛相传是伏羲推演先天八卦的地方。</p>' +
         '<p class="bagua-intro__text">传说伏羲把八卦盘传给仁善的老九黄龙氏，黄龙氏没有独自占有，而是在太昊陵前筑坛供奉，让天下人共享八卦里的智慧——这便是淮阳八卦坛的由来。</p>' +
-        '<button class="bagua-intro__btn" type="button" id="baguaIntroBtn">继续看卦 · 看遍八卦自动抽签</button>' +
+        '<button class="bagua-intro__btn" type="button" id="baguaIntroBtn">继续看卦 · 点太极也可抽签</button>' +
       '</div>';
     document.body.appendChild(box);
     var close = function () { box.remove(); };

@@ -1837,7 +1837,7 @@
     ov.setAttribute('aria-label', '感谢体验');
     ov.innerHTML =
       '<div class="ending-page__frame">' +
-        '<img class="ending-page__img" src="assets/ending/thanks-clean.jpg" alt="感谢体验 · 淮阳太昊陵">' +
+        '<img class="ending-page__img" src="assets/ending/thanks2-clean.jpg" alt="感谢体验 · 淮阳太昊陵">' +
         '<div class="ending-type">' +
           '<p class="ending-type__sub" id="endingSub"></p>' +
           '<p class="ending-type__body" id="endingBody"></p>' +
@@ -1866,7 +1866,7 @@
     // 逐字打出的文案（标题「感谢体验」在图里，保持不动）
     var subText = '感谢您参与本次伏羲文化寻根之旅';
     var bodyText = '伏羲是华夏人文始祖，\n肇启文明、定立人伦。\n太昊陵作为祭祀圣地，\n留存着中华民族的根脉记忆。';
-    var endText = '希望这份文化印记，伴你继续感知传统文化。';
+    var endText = '希望这份文化印记，\n伴你继续感知传统文化。';
 
     var seq = [
       { el: subEl, text: subText, cls: 'ending-type__sub', delay: 0 },

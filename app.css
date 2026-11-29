@@ -6369,3 +6369,23 @@ html.is-ios * {
   60%  { opacity: 1; transform: translateY(0) scale(1.02); filter: blur(0); }
   100% { opacity: 1; transform: none; filter: none; }
 }
+
+/* ===== 结束页（新版作品）：文字位置按新图排版 ===== */
+.ending-type__sub {
+  top: 29.4%;
+  font-size: calc(var(--ew) * 0.0455);
+  letter-spacing: .02em;
+}
+.ending-type__body {
+  top: 41.6%;
+  font-size: calc(var(--ew) * 0.0443);
+  line-height: calc(var(--ew) * 0.0695);
+  letter-spacing: .01em;
+}
+.ending-type__end {
+  top: 59.6%;
+  font-size: calc(var(--ew) * 0.0443);
+  line-height: calc(var(--ew) * 0.0625);
+  white-space: pre-line;
+  letter-spacing: .01em;
+}

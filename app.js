@@ -311,6 +311,7 @@
     if (n === 2 && window.Scene3D && Scene3D.resize) Scene3D.resize();
     if (String(n) === '2' && window.__layoutMarketShops) setTimeout(window.__layoutMarketShops, 60);
     if (n === 2) hydrateImages(document.querySelector('.act--2'));
+    if (n === 2) prefetchInnerStreet();
     if (n === 3) hydrateImages(document.querySelector('.act--3'));
     if (n === 4) {
       hydrateImages(document.querySelector('.act--4'));
@@ -336,8 +337,14 @@
     if (mv && mv.tagName === 'VIDEO') {
       if (String(n) === '2') {
         if (!mv.getAttribute('poster') && mv.dataset.poster) mv.setAttribute('poster', mv.dataset.poster);
-        if (!mv.getAttribute('src') && mv.dataset.src) mv.setAttribute('src', mv.dataset.src);
-        try { var mp = mv.play(); if (mp && mp.catch) mp.catch(function () {}); } catch (e) {}
+        if (!mv.getAttribute('src') && mv.dataset.src) {
+          mv.preload = 'auto';
+          mv.setAttribute('src', mv.dataset.src);
+        }
+        try {
+          var mp = mv.play();
+          if (mp && mp.catch) mp.catch(function () { armVideoRetry(mv); });
+        } catch (e) { armVideoRetry(mv); }
       } else { try { mv.pause(); } catch (e) {} }
     }
   }
@@ -1031,6 +1038,16 @@
     document.body.appendChild(btn);
   }
 
+  var prefetchedInner = false;
+  function prefetchInnerStreet() {
+    if (prefetchedInner) { return; }
+    prefetchedInner = true;
+    setTimeout(function () {
+      var l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = 'assets/inner2d-street.mp4'; l.as = 'video';
+      document.head.appendChild(l);
+    }, 2500);
+  }
   window.__showNextStep = showNextStep;
 
   // 街市店铺（泥泥狗）互动完的「下一步」：关掉店铺，回到街上
@@ -2032,6 +2049,19 @@
   var plushGame = null;
   var bunGame = null;
 
+  // 某些手机浏览器（尤其微信内置）会拦截自动播放：等玩家第一次点屏幕时再补一次播放
+  var videoRetryArmed = false;
+  function armVideoRetry(v) {
+    if (videoRetryArmed) return;
+    videoRetryArmed = true;
+    var retry = function () {
+      document.removeEventListener('pointerdown', retry, true);
+      document.removeEventListener('click', retry, true);
+      try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    };
+    document.addEventListener('pointerdown', retry, true);
+    document.addEventListener('click', retry, true);
+  }
   function resumeStreetVideo() {
     try {
       var mv = document.getElementById('market2dImg');

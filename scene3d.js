@@ -1990,7 +1990,9 @@
     gl.uniform1i(U.uTex, 0);
     gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
   }
+  var active = false;
   function frame(now) {
+    if (!active) return;
     var t = now || performance.now();
     var dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000));
     lastT = t;
@@ -2082,6 +2084,16 @@
   window.__KITE_TEX = TEX.kite;
   window.__makPedTex = pedTex;
   window.__PED_STYLES = PED_STYLES;
-  window.Scene3D = { focusShop: focusShop, resetView: resetView, advance: advance, resize: resize };
+  function setActive(v) {
+    v = !!v;
+    if (v === active) return;
+    active = v;
+    if (active) {
+      lastT = performance.now();
+      if (typeof resize === 'function') resize();
+      requestAnimationFrame(frame);
+    }
+  }
+  window.Scene3D = { focusShop: focusShop, resetView: resetView, advance: advance, resize: resize, setActive: setActive };
   requestAnimationFrame(frame);
 })();

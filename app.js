@@ -308,6 +308,8 @@
       for (var _ci = 0; _ci < _caps.length; _ci++) { _caps[_ci].remove(); }
       capsShown[1] = true;
     }
+    if (window.Scene3D && Scene3D.setActive) Scene3D.setActive(n === 2);
+    if (window.InnerScene && InnerScene.setActive) InnerScene.setActive(n === 3);
     if (n === 2 && window.Scene3D && Scene3D.resize) Scene3D.resize();
     if (String(n) === '2' && window.__layoutMarketShops) setTimeout(window.__layoutMarketShops, 60);
     if (n === 2) hydrateImages(document.querySelector('.act--2'));

@@ -1459,7 +1459,9 @@
     gl.uniform1i(U.uTex, 0);
     gl.drawElements(gl.TRIANGLES, 6, gl.UNSIGNED_SHORT, 0);
   }
+  var active = false;
   function frame(now) {
+    if (!active) return;
     var t = now || performance.now();
     var dt = Math.min(0.05, Math.max(0, (t - lastT) / 1000));
     lastT = t;
@@ -1529,6 +1531,16 @@
   function advance() {
     cam.focus = { x: 0, y: 1.7, z: -14.2, dist: 6.6 };
   }
-  window.InnerScene = { focusShop: focusShop, resetView: resetView, advance: advance, resize: resize };
+    function setActive(v) {
+    v = !!v;
+    if (v === active) return;
+    active = v;
+    if (active) {
+      lastT = performance.now();
+      if (typeof resize === 'function') resize();
+      requestAnimationFrame(frame);
+    }
+  }
+window.InnerScene = { focusShop: focusShop, resetView: resetView, advance: advance, resize: resize, setActive: setActive };
   requestAnimationFrame(frame);
 })();

@@ -6357,3 +6357,15 @@ html.is-ios * {
   background: rgba(250,244,232,.92); border: 1px solid rgba(150,110,70,.4);
   font-family: var(--font-serif); font-size: 13px; letter-spacing: .08em; color: #5b4632;
 }
+
+/* 结束页：逐字「敲上去」的墨迹显现 */
+.ending-ch {
+  display: inline-block; white-space: pre;
+  animation: endingInk .3s cubic-bezier(.2,.7,.3,1) both;
+}
+.ending-ch.is-plain { animation: none; }
+@keyframes endingInk {
+  0%   { opacity: 0; transform: translateY(.2em) scale(.9); filter: blur(.6px); }
+  60%  { opacity: 1; transform: translateY(0) scale(1.02); filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}

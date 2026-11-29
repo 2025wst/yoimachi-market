@@ -1878,16 +1878,13 @@
 
     function typeOne(item, done) {
       var text = item.text, i = 0;
-      item.el.textContent = '';
+      item.el.innerHTML = '';
       var caret = document.createElement('span');
       caret.className = 'ending-type__caret';
       item.el.appendChild(caret);
-      if (reduce) {
-        item.el.textContent = text;
-        if (done) done();
-        return;
-      }
-      // 中文 42ms/字，标点稍作停顿，速度适中
+      var reduceMotion = false;
+      try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      // 一个一个字「敲」上去：每字 70ms，标点停 220ms，换行停 160ms
       function step() {
         if (i >= text.length) {
           if (caret.parentNode) caret.parentNode.removeChild(caret);
@@ -1895,11 +1892,20 @@
           return;
         }
         var ch = text[i++];
-        caret.insertAdjacentText('beforebegin', ch);
-        var pause = /[，。、；：！？]/.test(ch) ? 170 : 42;
+        if (ch === '\n') {
+          var br = document.createElement('br');
+          caret.parentNode.insertBefore(br, caret);
+          setTimeout(step, 160);
+          return;
+        }
+        var sp = document.createElement('span');
+        sp.className = 'ending-ch' + (reduceMotion ? ' is-plain' : '');
+        sp.textContent = ch;
+        caret.parentNode.insertBefore(sp, caret);
+        var pause = /[，。、；：！？]/.test(ch) ? 220 : 70;
         setTimeout(step, pause);
       }
-      setTimeout(step, 90);
+      setTimeout(step, 150);
     }
 
     function runSeq(idx) {

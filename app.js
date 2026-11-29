@@ -683,7 +683,20 @@
 
   /* ---------------- 幕一 ---------------- */
 
+  var streetPrefetchDone = false;
+  function prefetchStreetVideos() {
+    if (streetPrefetchDone) return;
+    streetPrefetchDone = true;
+    ['assets/market2d-street-v2.mp4', 'assets/inner2d-street.mp4'].forEach(function (src, i) {
+      setTimeout(function () {
+        var l = document.createElement('link');
+        l.rel = 'prefetch'; l.href = src; l.as = 'video';
+        document.head.appendChild(l);
+      }, i * 400);
+    });
+  }
   function playIntroVideo() {
+    prefetchStreetVideos();
     var ov = document.createElement('div');
     ov.className = 'intro-video';
     // 带海报：网络慢时先显示第一帧，不会黑屏

@@ -2032,10 +2032,24 @@
   var bgmStarted = false;
   (function initBgm() {
     try {
-      bgm = new Audio('assets/audio/bgm.mp3');
+      // 背景音乐用 48kbps 单声道 AAC（1.86MB，原 mp3 4.8MB），弱网也能连续播放
+      bgm = new Audio();
       bgm.loop = true;
       bgm.volume = 0.32;
       bgm.preload = 'none';
+      var BGM_SRCS = ['assets/audio/bgm-48k.m4a', 'assets/audio/bgm.mp3'];
+      var bgmSrcIdx = 0;
+      bgm.src = BGM_SRCS[0];
+      bgm.addEventListener('error', function () {
+        if (bgmSrcIdx < BGM_SRCS.length - 1) {
+          bgmSrcIdx++;
+          try { bgm.src = BGM_SRCS[bgmSrcIdx]; bgm.load(); } catch (e) {}
+        }
+      });
+      // 首屏出来后在后台悄悄缓冲，第一次点击时能立刻出声
+      setTimeout(function () {
+        if (!bgmStarted) { try { bgm.preload = 'auto'; bgm.load(); } catch (e) {} }
+      }, 2400);
     } catch (err) { bgm = null; return; }
     function startBgm() {
       if (!bgm || state.muted || bgmStarted) return;

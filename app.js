@@ -1251,7 +1251,7 @@
   function preloadPrayAssets() {
     if (prayPreloaded) return;
     prayPreloaded = true;
-    ['assets/pray/tree.jpg', 'assets/pray/wish-1.webp'].forEach(function (src) {
+    ['assets/pray/tree.webp', 'assets/pray/wish-1.webp'].forEach(function (src) {
       var im = new Image();
       im.decoding = 'async';
       im.src = src;
@@ -1391,12 +1391,12 @@
     'assets/tiger/jigsaw/6.jpg', 'assets/tiger/jigsaw/7.jpg', 'assets/tiger/jigsaw/8.jpg',
     'assets/tiger/plush-source.jpg', 'assets/bun/bun-main.jpg'
   ];
-  var ACT3_IMAGES = ['assets/clay-shop-web.jpg', 'assets/gate-closeup.jpg',
+  var ACT3_IMAGES = ['assets/clay-shop-web.webp', 'assets/gate-closeup.jpg',
     'assets/gate-door-left.jpg', 'assets/gate-door-right.jpg'];
   var ACT4_IMAGES = [
-    'assets/beilin/stele.webp', 'assets/beilin/pavilion.jpg',
+    'assets/beilin/stele.webp', 'assets/beilin/pavilion.webp',
     'assets/tomb/tomb-before.webp', 'assets/tomb/tomb-after.webp',
-    'assets/shicao/garden.jpg', 'assets/tongtian/hall.webp', 'assets/bagua-altar.jpg'
+    'assets/shicao/garden.webp', 'assets/tongtian/hall.webp', 'assets/bagua-altar.webp'
   ];
   // 图片没加载完时先淡入，避免中途露黑底
   function fadeInWhenReady(img) {
@@ -4162,7 +4162,7 @@ var bagBtn = $('#bagBtn');
     shopStage.innerHTML =
       '<div class="clay-shop2">' +
         '<div class="clay-shop2__frame">' +
-          '<img class="clay-shop2__img" src="assets/clay-shop-web.jpg" alt="泥泥狗工坊">' +
+          '<img class="clay-shop2__img" src="assets/clay-shop-web.webp" alt="泥泥狗工坊">' +
           dogs +
           '<div class="clay-shop2__info" id="clayShopInfo" hidden>' +
             '<div class="clay-shop2__info-head"><b id="clayInfoName">泥泥狗</b><span class="clay-shop2__info-fold">轻触收起</span></div>' +
@@ -5280,7 +5280,7 @@ var bagBtn = $('#bagBtn');
     box.innerHTML =
       '<div class="beilin-hall__bg"></div>' +
       '<div class="beilin-hall__frame">' +
-        '<img class="beilin-hall__img" src="assets/beilin/pavilion.jpg" alt="碑林碑亭">' +
+        '<img class="beilin-hall__img" src="assets/beilin/pavilion.webp" alt="碑林碑亭">' +
         '<button class="beilin-hall__stele" type="button" id="beilinHallStele" aria-label="走近石碑"></button>' +
       '</div>' +
       '<p class="beilin-hall__hint">点击亭中石碑 · 走近细看</p>' +
@@ -5317,7 +5317,7 @@ var bagBtn = $('#bagBtn');
     box.innerHTML =
       '<div class="shicao-scene__bg"></div>' +
       '<div class="shicao-scene__frame">' +
-        '<img class="shicao-scene__img" src="assets/shicao/garden.jpg" alt="蓍草园">' +
+        '<img class="shicao-scene__img" src="assets/shicao/garden.webp" alt="蓍草园">' +
         '<button class="shicao-scene__hot" type="button" id="shicaoHot" aria-label="细看园中蓍草"></button>' +
       '</div>' +
       '<p class="shicao-scene__hint">点击园中蓍草 · 细看神草</p>' +

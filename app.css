@@ -3465,8 +3465,8 @@ h1, h2, h3, .intro__title, .act-title h2, .panel__title,
 
 .act--2 .market3d::before,
 .act--3 .inner3d::before { content: ""; position: absolute; inset: 0; z-index: 0; background-position: center; background-size: cover; filter: blur(26px) brightness(.48) saturate(.9); transform: scale(1.12); }
-.act--2 .market3d::before { background-image: url(assets/street1-painted.jpg); }
-.act--3 .inner3d::before { background-image: url(assets/street2-painted.jpg); }
+.act--2 .market3d::before { background-image: url(assets/street1-painted.webp); }
+.act--3 .inner3d::before { background-image: url(assets/street2-painted.webp); }
 .act--2 .market3d::after,
 .act--3 .inner3d::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .65; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M6 40V6h34v28H14V14h18v14H22V20h6' fill='none' stroke='%23c8952e' stroke-opacity='.26' stroke-width='1.2'/%3E%3C/svg%3E"); background-size: 46px 46px; }
 .market3d, .inner3d { background: #2e2118; }
@@ -3839,7 +3839,7 @@ h1, h2, h3, .intro__title, .act-title h2, .panel__title,
 /* 泥泥狗铺：整屏铺满店铺画面，图片完整显示，四周用同图虚化补满 */
 .shop-detail.is-immersive .shop-detail__card { background: transparent !important; border: 0 !important; box-shadow: none !important; }
 .clay-shop { background: #2e2118; overflow: hidden; }
-.clay-shop::before { content: ""; position: absolute; inset: -4%; background: url(assets/clay-shop-web.jpg) center / cover no-repeat; filter: blur(24px) brightness(.5) saturate(.9); transform: scale(1.05); }
+.clay-shop::before { content: ""; position: absolute; inset: -4%; background: url(assets/clay-shop-web.webp) center / cover no-repeat; filter: blur(24px) brightness(.5) saturate(.9); transform: scale(1.05); }
 .clay-shop__img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
 .clay-shop__dog { z-index: 3; }
 .clay-shop__info { z-index: 4; }
@@ -3911,7 +3911,7 @@ h1, h2, h3, .intro__title, .act-title h2, .panel__title,
 .clay-checkin__btn:hover { background: linear-gradient(180deg, #cc4436, #a8332c); }
 
 /* 打卡成功页背景改成店铺暖景虚化，避免参考照片里的字透出来 */
-.clay-checkin { background: url(assets/clay-shop-web.jpg) center / cover no-repeat !important; }
+.clay-checkin { background: url(assets/clay-shop-web.webp) center / cover no-repeat !important; }
 .clay-checkin::before { background: rgba(70,45,28,.32); backdrop-filter: blur(6px); }
 .clay-checkin__charm { filter: drop-shadow(0 14px 24px rgba(110,55,25,.28)); }
 
@@ -3965,7 +3965,7 @@ h1, h2, h3, .intro__title, .act-title h2, .panel__title,
 /* ================= 八卦坛：整屏八卦图 + 卦象解释 ================= */
 .bagua-photo { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; background: #17100a; overflow: hidden; }
 .bagua-photo[hidden] { display: none; }
-.bagua-photo__bg { position: absolute; inset: -4%; background: url(assets/bagua-altar.jpg) center / cover no-repeat; filter: blur(26px) brightness(.5) saturate(.85); }
+.bagua-photo__bg { position: absolute; inset: -4%; background: url(assets/bagua-altar.webp) center / cover no-repeat; filter: blur(26px) brightness(.5) saturate(.85); }
 .bagua-photo__frame { position: relative; width: min(100vw, 100vh); aspect-ratio: 1 / 1; }
 .bagua-photo__img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .bagua-photo__gua { position: absolute; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 10px; transition: box-shadow .2s, background .2s; }
@@ -3997,7 +3997,7 @@ h1, h2, h3, .intro__title, .act-title h2, .panel__title,
 .pray-page { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; overflow: hidden; background: #1a100a; }
 .pray-page[hidden] { display: none; }
 .pray-page__bg { position: absolute; inset: -4%; background-position: center; background-size: cover; filter: blur(26px) brightness(.5) saturate(.9); }
-.pray-tree .pray-page__bg { background-image: url(assets/pray-tree.jpg); }
+.pray-tree .pray-page__bg { background-image: url(assets/pray-tree.webp); }
 .pray-card .pray-page__bg { background-image: url(assets/pray-card.webp); }
 .pray-page__frame { position: relative; width: min(100vw, calc(100vh * 1290 / 1703)); aspect-ratio: 1290 / 1703; }
 .pray-card .pray-page__frame { width: min(100vw, calc(100vh * 1280 / 1706)); aspect-ratio: 1280 / 1706; }
@@ -4521,8 +4521,8 @@ h1, h2, h3, .intro__title, .act-title h2, .panel__title,
 #app.is-ready #enterBtn .enter-loading { display: none; }
 /* 第二/三幕的大背景图改成进入该幕才加载 */
 .act--2 .market3d::before, .act--3 .inner3d::before { background-image: none; }
-.act--2.is-active .market3d::before { background-image: url(assets/street1-painted.jpg); }
-.act--3.is-active .inner3d::before { background-image: url(assets/street2-painted.jpg); }
+.act--2.is-active .market3d::before { background-image: url(assets/street1-painted.webp); }
+.act--3.is-active .inner3d::before { background-image: url(assets/street2-painted.webp); }
 
 /* ================= 祈福树：点树干抽福牌（新图） ================= */
 .pray-tree .pray-page__frame { width: min(100vw, calc(100vh * 899 / 1200)); aspect-ratio: 899 / 1200; }
@@ -4878,8 +4878,8 @@ html, body { overscroll-behavior-y: none; }
   filter: blur(34px) saturate(1.05) brightness(.92);
   transform: scale(1.08);
 }
-.market-painted::before { background-image: url(assets/market-painted.jpg); }
-.inner-painted::before { background-image: url(assets/inner-painted.jpg); }
+.market-painted::before { background-image: url(assets/market-painted.webp); }
+.inner-painted::before { background-image: url(assets/inner-painted.webp); }
 .market-painted img,
 .inner-painted img {
   box-shadow: 0 18px 54px -26px rgba(46,28,14,.55);

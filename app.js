@@ -1467,7 +1467,7 @@
         sfx.tick();
         setTimeout(function () {
           taiji.classList.remove('is-spinning');
-          openBaguaIntro();
+          if (has('bagua')) { openBaguaQuiz(); } else { openBaguaIntro(); }
         }, 620);
       });
       bp.dataset.bound = '1';
@@ -1501,7 +1501,7 @@
       baguaSeen[id] = true;
       var n = Object.keys(baguaSeen).length;
       var hint = document.getElementById('baguaHint');
-      if (hint) hint.innerHTML = '点击八卦看卦象<br>看遍八卦自动抽签（已看 ' + n + ' / 8）';
+      if (hint) hint.innerHTML = '点击八卦看卦象<br>点太极也可直接抽签（已看 ' + n + ' / 8）';
       if (n >= 8) {
         var infoEl = document.getElementById('baguaInfo');
         if (infoEl) infoEl.hidden = true;
@@ -1605,7 +1605,13 @@
     var c1 = document.getElementById('baguaIntroClose');
     var c2 = document.getElementById('baguaIntroBtn');
     if (c1) c1.addEventListener('click', close);
-    if (c2) c2.addEventListener('click', close);
+    if (c2) {
+      c2.textContent = '开始抽签 · 答对一签即可通关';
+      c2.addEventListener('click', function () {
+        close();
+        setTimeout(function () { openBaguaQuiz(); }, 180);
+      });
+    }
   }
   window.__openBaguaIntro = openBaguaIntro;
 
@@ -1658,6 +1664,11 @@
         result.innerHTML = '<b>答对了</b><span>' + q.explain + '</span>';
         btn.hidden = false;
         if (firstWin) {
+          // 只答一道题就算通关：立刻记打卡，并自动出现「下一步」
+          completeTask('bagua');
+          renderBag();
+          updateHUD();
+          setTimeout(function () { if (window.__showNextStep) window.__showNextStep(); }, 700);
           btn.textContent = '收下八卦阵挂件 · 通关';
           btn.onclick = function () {
             completeTask('bagua');

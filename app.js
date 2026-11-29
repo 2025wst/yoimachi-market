@@ -669,7 +669,8 @@
   function playIntroVideo() {
     var ov = document.createElement('div');
     ov.className = 'intro-video';
-    ov.innerHTML = '<video class="intro-video__video" src="assets/intro-transition-v3.mp4" playsinline muted preload="auto" aria-hidden="true"></video>';
+    // 带海报：网络慢时先显示第一帧，不会黑屏
+    ov.innerHTML = '<video class="intro-video__video" src="assets/intro-transition-v3.mp4" poster="assets/intro-transition-v3-poster.jpg" playsinline muted preload="auto" aria-hidden="true"></video>';
     document.body.appendChild(ov);
     var v = ov.querySelector('video');
     var finished = false;
@@ -682,10 +683,15 @@
     }
     v.addEventListener('ended', finish);
     v.addEventListener('error', finish);
-    // 开屏动画约 5.4 秒：等视频自然结束；万一卡住，7 秒后强制进入下一幕
-    setTimeout(finish, 7000);
+    // 视频就绪后，按真实时长决定何时进入下一幕（留 1.2 秒余量）
+    v.addEventListener('loadedmetadata', function () {
+      var d = (isFinite(v.duration) && v.duration > 0) ? v.duration : 6;
+      setTimeout(finish, Math.min(20000, d * 1000 + 1200));
+    });
+    // 绝对兜底：网络特别慢时最多等 15 秒，避免一直停在动画页
+    setTimeout(finish, 15000);
     var p = v.play();
-    if (p && p.catch) p.catch(finish);
+    if (p && p.catch) p.catch(function () {});
   }
 
   $('#enterBtn').addEventListener('click', function () {

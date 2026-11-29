@@ -6307,3 +6307,53 @@ html.is-ios * {
 .market2d.is-playing video.market2d__img { opacity: 1 !important; }
 #market3d .market2d.is-playing .market2d__poster,
 .market2d.is-playing .market2d__poster { opacity: 0 !important; }
+
+/* ===== 结束页（感谢体验） ===== */
+.ending-page {
+  position: fixed; inset: 0; z-index: 9800; display: grid; place-items: center;
+  background: #14100c; opacity: 0; transition: opacity .55s ease;
+  --ew: 390px;
+}
+.ending-page.is-on { opacity: 1; }
+.ending-page__frame {
+  position: relative; width: min(100vw, calc(100vh * 1152 / 2048));
+  aspect-ratio: 1152 / 2048; overflow: hidden;
+}
+.ending-page__img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ending-type { position: absolute; inset: 0; pointer-events: none; }
+.ending-type__sub {
+  position: absolute; left: 50%; top: 31.6%; transform: translateX(-50%);
+  width: 90%; text-align: center; white-space: nowrap;
+  font-family: var(--font-serif); font-size: calc(var(--ew) * 0.0315);
+  letter-spacing: .05em; color: #4a3728;
+}
+.ending-type__body {
+  position: absolute; left: 50%; top: 42.6%; transform: translateX(-50%);
+  width: 92%; text-align: center; white-space: pre-line;
+  font-family: var(--font-serif); font-size: calc(var(--ew) * 0.0335);
+  line-height: calc(var(--ew) * 0.0688); letter-spacing: .04em; color: #3f3225;
+}
+.ending-type__end {
+  position: absolute; left: 50%; top: 60.2%; transform: translateX(-50%);
+  width: 94%; text-align: center; white-space: nowrap;
+  font-family: var(--font-serif); font-size: calc(var(--ew) * 0.0315);
+  letter-spacing: .03em; color: #4a3728;
+}
+.ending-type__caret {
+  display: inline-block; width: 2px; height: 1em; margin-left: 2px;
+  background: rgba(74,55,40,.75); vertical-align: -.12em;
+  animation: endingCaret 1s steps(1) infinite;
+}
+@keyframes endingCaret { 0%,50% { opacity: 1; } 50.01%,100% { opacity: 0; } }
+.ending-actions {
+  position: absolute; left: 0; right: 0; bottom: 7.2%; z-index: 3;
+  display: flex; gap: 14px; justify-content: center; align-items: center;
+  opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease;
+}
+.ending-actions.is-on { opacity: 1; transform: none; }
+.ending-actions .btn { min-width: 116px; }
+.ending-exit-tip {
+  margin: 0; padding: 10px 18px; border-radius: 999px;
+  background: rgba(250,244,232,.92); border: 1px solid rgba(150,110,70,.4);
+  font-family: var(--font-serif); font-size: 13px; letter-spacing: .08em; color: #5b4632;
+}

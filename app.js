@@ -1822,6 +1822,122 @@
     img.src = 'assets/cert-scroll.jpg';
   }
 
+
+  /* ---------------- 结束页：感谢体验 ---------------- */
+
+  function openEnding() {
+    var old = document.querySelector('.ending-page');
+    if (old) old.parentNode.removeChild(old);
+    var ov = document.createElement('div');
+    ov.className = 'ending-page';
+    ov.id = 'endingPage';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-label', '感谢体验');
+    ov.innerHTML =
+      '<div class="ending-page__frame">' +
+        '<img class="ending-page__img" src="assets/ending/thanks-clean.jpg" alt="感谢体验 · 淮阳太昊陵">' +
+        '<div class="ending-type">' +
+          '<p class="ending-type__sub" id="endingSub"></p>' +
+          '<p class="ending-type__body" id="endingBody"></p>' +
+          '<p class="ending-type__end" id="endingEnd"></p>' +
+        '</div>' +
+        '<div class="ending-actions" id="endingActions">' +
+          '<button class="btn btn--primary" type="button" id="endingReplay">重游</button>' +
+          '<button class="btn btn--ghost" type="button" id="endingExit">退出</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    var frame = ov.querySelector('.ending-page__frame');
+    function fitWidth() {
+      var w = frame.clientWidth || window.innerWidth;
+      ov.style.setProperty('--ew', w + 'px');
+    }
+    fitWidth();
+    window.addEventListener('resize', fitWidth);
+    requestAnimationFrame(function () { ov.classList.add('is-on'); });
+
+    var subEl = document.getElementById('endingSub');
+    var bodyEl = document.getElementById('endingBody');
+    var endEl = document.getElementById('endingEnd');
+    var actions = document.getElementById('endingActions');
+
+    // 逐字打出的文案（标题「感谢体验」在图里，保持不动）
+    var subText = '感谢您参与本次伏羲文化寻根之旅';
+    var bodyText = '伏羲是华夏人文始祖，\n肇启文明、定立人伦。\n太昊陵作为祭祀圣地，\n留存着中华民族的根脉记忆。';
+    var endText = '希望这份文化印记，伴你继续感知传统文化。';
+
+    var seq = [
+      { el: subEl, text: subText, cls: 'ending-type__sub', delay: 0 },
+      { el: bodyEl, text: bodyText, cls: 'ending-type__body', delay: 380 },
+      { el: endEl, text: endText, cls: 'ending-type__end', delay: 300 }
+    ];
+    var reduce = false;
+    try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+    function typeOne(item, done) {
+      var text = item.text, i = 0;
+      item.el.textContent = '';
+      var caret = document.createElement('span');
+      caret.className = 'ending-type__caret';
+      item.el.appendChild(caret);
+      if (reduce) {
+        item.el.textContent = text;
+        if (done) done();
+        return;
+      }
+      // 中文 42ms/字，标点稍作停顿，速度适中
+      function step() {
+        if (i >= text.length) {
+          if (caret.parentNode) caret.parentNode.removeChild(caret);
+          if (done) done();
+          return;
+        }
+        var ch = text[i++];
+        caret.insertAdjacentText('beforebegin', ch);
+        var pause = /[，。、；：！？]/.test(ch) ? 170 : 42;
+        setTimeout(step, pause);
+      }
+      setTimeout(step, 90);
+    }
+
+    function runSeq(idx) {
+      if (idx >= seq.length) {
+        setTimeout(function () { actions.classList.add('is-on'); }, 420);
+        return;
+      }
+      var item = seq[idx];
+      typeOne(item, function () {
+        setTimeout(function () { runSeq(idx + 1); }, item.delay || 260);
+      });
+    }
+
+    var replay = document.getElementById('endingReplay');
+    var exitBtn = document.getElementById('endingExit');
+    if (replay) replay.addEventListener('click', function () {
+      try {
+        localStorage.removeItem(SAVE_KEY);
+        sessionStorage.removeItem(SNAPSHOT_KEY);
+      } catch (e) {}
+      location.reload();
+    });
+    if (exitBtn) exitBtn.addEventListener('click', function () {
+      try { window.close(); } catch (e) {}
+      setTimeout(function () {
+        if (!actions) return;
+        actions.innerHTML = '<p class="ending-exit-tip">体验已结束 · 可以直接关闭页面</p>';
+      }, 320);
+    });
+
+    // 进入结束页时静音视频/停止其它声源
+    try {
+      var mv2 = document.getElementById('market2dImg'); if (mv2) mv2.pause();
+      var iv2 = document.getElementById('inner2dVideo'); if (iv2) iv2.pause();
+    } catch (e) {}
+
+    setTimeout(function () { runSeq(0); }, 620);
+  }
+  window.__openEnding = openEnding;
+
   function openCertScroll() {
     var ov = document.createElement('div');
     ov.className = 'cert-scroll';
@@ -1837,7 +1953,10 @@
     var c = document.getElementById('certScrollClose');
     var b = document.getElementById('certScrollBtn');
     if (c) c.addEventListener('click', close);
-    if (b) b.addEventListener('click', close);
+    if (b) b.addEventListener('click', function () {
+      close();
+      setTimeout(function () { openEnding(); }, 280);
+    });
   }
 
   function playCertVideo() {

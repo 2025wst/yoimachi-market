@@ -329,6 +329,10 @@
     if (iv) {
       if (String(n) === '3') {
         if (!iv.getAttribute('poster') && iv.dataset.poster) iv.setAttribute('poster', iv.dataset.poster);
+        if (!iv.__srcPicked) {
+          iv.__srcPicked = true;
+          if (preferLowVideo()) iv.setAttribute('src', 'assets/inner2d-street-low.mp4');
+        }
         try { var ip = iv.play(); if (ip && ip.catch) ip.catch(function () {}); } catch (e) {}
       }
       else { try { iv.pause(); } catch (e) {} }
@@ -339,7 +343,8 @@
         if (!mv.getAttribute('poster') && mv.dataset.poster) mv.setAttribute('poster', mv.dataset.poster);
         if (!mv.getAttribute('src') && mv.dataset.src) {
           mv.preload = 'auto';
-          mv.setAttribute('src', mv.dataset.src);
+          var wantSrc = preferLowVideo() ? lowSrcOf(mv.dataset.src) : mv.dataset.src;
+          mv.setAttribute('src', wantSrc);
         }
         if (!mv.__fadeHooked) {
           mv.__fadeHooked = true;
@@ -1071,7 +1076,7 @@
     function later() {
       setTimeout(function () {
         var l = document.createElement('link');
-        l.rel = 'prefetch'; l.href = 'assets/inner2d-street.mp4'; l.as = 'video';
+        l.rel = 'prefetch'; l.href = preferLowVideo() ? 'assets/inner2d-street-low.mp4' : 'assets/inner2d-street.mp4'; l.as = 'video';
         document.head.appendChild(l);
       }, 6000);
     }
@@ -2080,6 +2085,23 @@
   var shopProgressLabel = $('#shopProgressLabel');
   var plushGame = null;
   var bunGame = null;
+
+  // 慢网络时改用低码率版本（画面仍是同一份，只是分辨率/码率低一档，避免长时间等加载）
+  function preferLowVideo() {
+    try {
+      var q = location.search || '';
+      if (/[?&]lowvideo=1/.test(q)) return true;
+      if (/[?&]lowvideo=0/.test(q)) return false;
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (!c) return false;
+      if (c.saveData) return true;
+      var t = c.effectiveType || '';
+      if (t === 'slow-2g' || t === '2g' || t === '3g') return true;
+      if (typeof c.downlink === 'number' && c.downlink > 0 && c.downlink < 2) return true;
+      return false;
+    } catch (e) { return false; }
+  }
+  function lowSrcOf(src) { return String(src || '').replace(/\.mp4$/, '-low.mp4'); }
 
   // 某些手机浏览器（尤其微信内置）会拦截自动播放：等玩家第一次点屏幕时再补一次播放
   var videoRetryArmed = false;

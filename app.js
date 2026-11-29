@@ -1959,6 +1959,7 @@
     });
   }
 
+  window.__openCertScroll = openCertScroll;
   function playCertVideo() {
     var ov = document.createElement('div');
     ov.className = 'cert-video';

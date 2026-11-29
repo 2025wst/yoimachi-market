@@ -1067,9 +1067,12 @@
     btn.className = 'next-step';
     btn.type = 'button';
     btn.innerHTML = '下一步 <span>→</span>';
-    btn.addEventListener('click', function () {
-      btn.remove();
-      if (typeof onNext === 'function') onNext();
+    var fired = false;
+    function goNext() {
+      if (fired) return;
+      fired = true;
+      try { btn.remove(); } catch (e) {}
+      try { if (typeof onNext === 'function') onNext(); } catch (e) {}
       try { closePanel(); } catch (e) {}
       try { closeShopDetail(); } catch (e) {}
       try { closeGateway(); } catch (e) {}
@@ -1079,10 +1082,16 @@
         if (el) el.remove();
       });
       if (document.getElementById('baguaPhoto')) { var bpp = document.getElementById('baguaPhoto'); bpp.hidden = true; bpp.setAttribute('aria-hidden', 'true'); }
-      setAct(4);
-      renderSpots();
-      updateHUD();
-    });
+      try { setAct(4); } catch (e) {}
+      try { renderSpots(); } catch (e) {}
+      try { updateHUD(); } catch (e) {}
+    }
+    // 手机上偶发「点了没反应」：同时绑 click 与 touchend，且只执行一次
+    btn.addEventListener('click', goNext);
+    btn.addEventListener('touchend', function (e) {
+      e.preventDefault();
+      goNext();
+    }, { passive: false });
     document.body.appendChild(btn);
   }
 

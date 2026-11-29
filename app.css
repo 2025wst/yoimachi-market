@@ -6389,3 +6389,10 @@ html.is-ios * {
   white-space: pre-line;
   letter-spacing: .01em;
 }
+
+/* ===== 「下一步」按钮防遮挡：盖过所有弹层，手机上直线可点 ===== */
+.next-step {
+  z-index: 9999 !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}

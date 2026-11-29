@@ -1663,25 +1663,16 @@
         result.hidden = false;
         result.innerHTML = '<b>答对了</b><span>' + q.explain + '</span>';
         btn.hidden = false;
-        if (firstWin) {
-          // 只答一道题就算通关：立刻记打卡，并自动出现「下一步」
+        // 只答一道题就结束：自动收下卦象、出现「下一步」，2 秒后自动关闭答题卡（不再有「再抽一签」）
+        if (!has('bagua')) {
           completeTask('bagua');
           renderBag();
           updateHUD();
-          setTimeout(function () { if (window.__showNextStep) window.__showNextStep(); }, 700);
-          btn.textContent = '收下八卦阵挂件 · 通关';
-          btn.onclick = function () {
-            completeTask('bagua');
-            renderBag();
-            updateHUD();
-            toast('八卦阵挂件 · 已收进背包');
-            box.remove();
-            showNextStep();
-          };
-        } else {
-          btn.textContent = '再抽一签';
-          btn.onclick = function () { box.remove(); openBaguaQuiz(); };
+          toast('卦象已收 · 八卦坛通关');
         }
+        btn.hidden = true;
+        setTimeout(function () { if (window.__showNextStep) window.__showNextStep(); }, 700);
+        setTimeout(function () { if (box && box.parentNode) box.remove(); }, 2200);
       } else {
         el.classList.add('is-wrong');
         sfx.tick();

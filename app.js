@@ -5,6 +5,16 @@
 
 (function () {
   'use strict';
+  // 平台标记：iOS 的浏览器内核一律是 WebKit（微信内置浏览器还没有 JIT），
+  // 给它一套更省的渲染策略；安卓/桌面 Chrome 保持原样
+  (function detectPlatform() {
+    var ua = navigator.userAgent || '';
+    var docEl = document.documentElement;
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS) docEl.className += ' is-ios';
+    if (/MicroMessenger/i.test(ua)) docEl.className += ' is-weixin';
+    if (/Android/i.test(ua)) docEl.className += ' is-android';
+  })();
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };

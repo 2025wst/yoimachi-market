@@ -5516,7 +5516,7 @@ var bagBtn = $('#bagBtn');
     box.innerHTML =
       '<div class="tongtian-scene__bg"></div>' +
       '<div class="tongtian-scene__frame">' +
-        '<img class="tongtian-scene__img" src="assets/tongtian/hall.webp" alt="通天殿伏羲像与供台">' +
+        '<img class="tongtian-scene__img" src="assets/tongtian/hall-v2.webp" alt="通天殿伏羲像与供台">' +
         '<div class="tongtian-scene__table" id="tongtianTable"><span class="tongtian-scene__table-hint">点击供台 · 供奉贡品</span></div>' +
         '<div class="tongtian-scene__slots">' + slotsHtml + '</div>' +
       '</div>' +

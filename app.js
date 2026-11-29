@@ -5156,7 +5156,7 @@ var bagBtn = $('#bagBtn');
       dctx.lineCap = 'round';
       dctx.lineJoin = 'round';
       dctx.globalCompositeOperation = 'destination-out';
-      var passes = [[0.3, 62], [0.55, 50], [1, 36]];
+      var passes = [[0.3, 82], [0.55, 66], [1, 48]];
       for (var i = 0; i < passes.length; i++) {
         dctx.globalAlpha = passes[i][0];
         dctx.lineWidth = passes[i][1] * sx;
@@ -5178,7 +5178,7 @@ var bagBtn = $('#bagBtn');
       if (st.lastX > -9000) {
         px = (st.lastX - r.left) / r.width * frameW;
         py = (st.lastY - r.top) / r.height * frameH;
-        if (Math.hypot(x - px, y - py) < 14) return;
+        if (Math.hypot(x - px, y - py) < 10) return;
       }
       st.lastX = cx; st.lastY = cy;
       eraseAt(x, y, px, py);

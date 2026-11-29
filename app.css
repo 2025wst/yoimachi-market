@@ -6291,21 +6291,3 @@ html.is-ios * {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-html.is-ios .market2d__ambient .lantern-glow,
-html.is-ios .market2d__ambient .steam,
-html.is-ios .market2d__ambient .petal,
-html.is-ios .market2d__ambient .bird,
-html.is-ios .market2d__ambient .light-drift,
-html.is-ios #bunSteam,
-html.is-ios .inner-canopy svg,
-html.is-ios .clay-v1-svg .float,
-html.is-ios .clay-v1-svg .swing,
-html.is-ios .clay-v1-svg .glow,
-html.is-ios .tomb-incense__smoke i,
-html.is-ios .clay-shop__hint span,
-html.is-ios .walker__bob,
-html.is-ios .reward-showcase__ring,
-html.is-ios .reward-showcase__shine {
-  animation: none !important;
-}
-html.is-ios .beilin-dust-puff { display: none !important; }

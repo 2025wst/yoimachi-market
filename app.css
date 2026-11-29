@@ -6396,3 +6396,16 @@ html.is-ios * {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ===== 「下一步」防遮挡（高特异性覆盖各弹层规则） ===== */
+body:has(.beilin-scene) .next-step,
+body:has(.beilin-hall) .next-step,
+body:has(.tomb-scene) .next-step,
+body:has(.tongtian-scene) .next-step,
+body:has(.bagua-photo) .next-step,
+body:has(.shop-detail.is-open) .next-step {
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}

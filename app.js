@@ -1501,7 +1501,7 @@
       baguaSeen[id] = true;
       var n = Object.keys(baguaSeen).length;
       var hint = document.getElementById('baguaHint');
-      if (hint) hint.innerHTML = '点击八卦看卦象<br>点太极也可直接抽签（已看 ' + n + ' / 8）';
+      if (hint) hint.innerHTML = '点击八卦看卦象<br>点太极也可抽签（已看 ' + n + ' / 8）';
       if (n >= 8) {
         var infoEl = document.getElementById('baguaInfo');
         if (infoEl) infoEl.hidden = true;

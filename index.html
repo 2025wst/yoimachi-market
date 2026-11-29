@@ -7,12 +7,46 @@
 <meta name="theme-color" content="var(--paper)">
 <title>羲皇寻踪 · 淮阳太昊陵</title>
 <meta name="description" content="从俯瞰太昊陵，到太昊陵前的集市，穿过内街推开午朝门，完成陵庙打卡，领取一张带盖章动画的完赛证书。">
+<style id="bootMaskStyle">
+    #bootTip { display: none; }
+    html.pre-css body { background: #efe4cf; }
+    html.pre-css .app,
+    html.pre-css .veil,
+    html.pre-css #bootTipNoop { visibility: hidden; }
+    html.pre-css #bootTip { display: grid; }
+    html.pre-css #bootTip { animation: bootFade .25s .16s both; }
+    @keyframes bootFade { from { opacity: 0; } to { opacity: 1; } }
+    #bootTip {
+      position: fixed; inset: 0; z-index: 99999; place-items: center;
+      background: #efe4cf; margin: 0;
+    }
+    #bootTip span {
+      font: 15px/1.8 -apple-system, "PingFang SC", "Songti SC", "Noto Serif SC", serif;
+      color: #7a5c3e; letter-spacing: .32em; opacity: .85;
+      animation: bootPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes bootPulse { 0%,100% { opacity: .45; } 50% { opacity: .95; } }
+  </style>
+<script>
+    (function () {
+      var de = document.documentElement;
+      de.className += ' pre-css';
+      function reveal() {
+        de.classList.remove('pre-css');
+      }
+      window.__revealBoot = reveal;
+      // 样式加载完成即揭开；万一被墙/超时，3.2 秒后也强制揭开，绝不让页面卡在遮罩里
+      setTimeout(reveal, 8000);
+    })();
+  </script>
 <link rel="stylesheet" href="tokens.css?v=20261125c">
-<link rel="stylesheet" href="app.css?v=2026112763">
+
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2f28'/%3E%3Ctext x='32' y='45' font-size='34' font-family='serif' text-anchor='middle' fill='%23f6e7c8'%3E%E6%98%8A%3C/text%3E%3C/svg%3E">
   <link rel="prefetch" href="assets/intro-transition-v3.mp4">
+  <link rel="stylesheet" href="app.css?v=2026112764" onload="window.__revealBoot&&window.__revealBoot()">
 </head>
 <body>
+<p id="bootTip" aria-hidden="true"><span>载入中</span></p>
   <button class="global-back" id="globalBack" type="button" aria-label="回到上一步">← 上一步</button>
 
 <!-- ============ 共用图形 ============ -->
@@ -814,7 +848,7 @@
   <div class="veil" id="veil" aria-hidden="true"></div>
 </div>
 
-<script src="app.js?v=2026112758" defer></script>
+<script src="app.js?v=2026112759" defer></script>
 <div class="clay3d" id="clay3d" aria-hidden="true">
   <canvas id="clay3dCanvas"></canvas>
   <button class="clay3d__close" type="button" id="clay3dClose" aria-label="关闭">×</button>

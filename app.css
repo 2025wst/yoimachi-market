@@ -6303,5 +6303,7 @@ html.is-ios * {
 .market2d video.market2d__img {
   opacity: 0; transition: opacity .5s ease; z-index: 1;
 }
-.market2d.is-playing video.market2d__img { opacity: 1; }
-.market2d.is-playing .market2d__poster { opacity: 0; }
+#market3d .market2d.is-playing video.market2d__img,
+.market2d.is-playing video.market2d__img { opacity: 1 !important; }
+#market3d .market2d.is-playing .market2d__poster,
+.market2d.is-playing .market2d__poster { opacity: 0 !important; }

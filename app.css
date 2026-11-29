@@ -6409,3 +6409,14 @@ body:has(.shop-detail.is-open) .next-step {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ===== iOS 专属：削减大面积 filter: blur（iPhone 上最贵的渲染项之一） ===== */
+html.is-ios .market-painted::before,
+html.is-ios .inner-painted::before { filter: blur(10px) saturate(1.02) brightness(.96) !important; }
+html.is-ios .clay-shop::before { filter: blur(10px) saturate(1.02) brightness(.97) !important; }
+html.is-ios .tomb-scene__bg { filter: blur(10px) saturate(1.01) brightness(.98) !important; }
+html.is-ios .beilin-scene__bg,
+html.is-ios .beilin-hall__bg,
+html.is-ios .tongtian-scene__bg { filter: none !important; }
+html.is-ios .gate-end__glow { filter: none !important; }
+html.is-ios .far-roofs { filter: none !important; }

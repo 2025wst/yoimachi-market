@@ -4813,45 +4813,91 @@ var bagBtn = $('#bagBtn');
       '<div class="beilin-scene__bg"></div>' +
       '<div class="beilin-scene__frame" id="beilinFrame">' +
         '<img class="beilin-scene__clean" src="assets/beilin/stele.jpg" alt="太昊陵碑林石碑">' +
-        '<div class="beilin-scene__dirty" id="beilinDirty">' +
-          '<svg viewBox="0 0 1152 2047" preserveAspectRatio="none" aria-hidden="true">' +
-            '<defs>' +
-              '<filter id="beilinBlur" x="-6%" y="-6%" width="112%" height="112%"><feGaussianBlur stdDeviation="9.5"/></filter>' +
-              '<filter id="beilinGrain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>' +
-            '</defs>' +
-            '<image href="assets/beilin/stele.jpg" x="0" y="0" width="1152" height="2047" preserveAspectRatio="none" filter="url(#beilinBlur)"/>' +
-            '<rect x="0" y="0" width="1152" height="2047" fill="#5a5040" opacity=".3"/>' +
-            '<rect x="0" y="0" width="1152" height="2047" filter="url(#beilinGrain)" opacity=".18"/>' +
-            '<g class="beilin-webs" opacity=".6">' + webs + '</g>' +
-          '</svg>' +
-        '</div>' +
+        '<div class="beilin-scene__dirty" id="beilinDirty"><canvas class="beilin-scene__dirty-cv" id="beilinDirtyCv" aria-hidden="true"></canvas></div>' +
         '<div class="beilin-scene__rag" id="beilinRag">' + beilinRagSVG() + '</div>' +
       '</div>' +
       '<p class="beilin-scene__hint" id="beilinHint">按住抹布，在石碑上移动擦拭</p>' +
       '<button class="beilin-scene__close" type="button" id="beilinClose" aria-label="关闭">×</button>';
     document.body.appendChild(box);
     fadeInWhenReady(box.querySelector('.beilin-scene__clean'));
+    setTimeout(function () { try { sizeDirty(); } catch (e) {} }, 30);
+    window.addEventListener('resize', function () { try { if (document.body.contains(box)) sizeDirty(); } catch (e) {} });
     var frame = document.getElementById('beilinFrame');
     var dirty = document.getElementById('beilinDirty');
     var rag = document.getElementById('beilinRag');
     var hint = document.getElementById('beilinHint');
     var doneAlready = has('beilin');
     // 擦拭画布：白色底，擦过的地方擦成透明，作为脏层的遮罩
-    var cv = document.createElement('canvas');
-    cv.width = 320; cv.height = 427;
-    var cctx = cv.getContext('2d');
-    cctx.fillStyle = '#fff';
-    cctx.fillRect(0, 0, 320, 427);
-    function applyMask() {
-      var url = 'url(' + cv.toDataURL('image/png') + ')';
-      dirty.style.maskImage = url;
-      dirty.style.webkitMaskImage = url;
-      dirty.style.maskSize = '100% 100%';
-      dirty.style.webkitMaskSize = '100% 100%';
-      dirty.style.maskRepeat = 'no-repeat';
-      dirty.style.webkitMaskRepeat = 'no-repeat';
+    // ===== 脏污层改成 canvas：擦除用 destination-out，不再每帧生成 dataURL 遮罩 =====
+    var frameW = 1152, frameH = 2047;
+    var dcv = document.getElementById('beilinDirtyCv');
+    var dctx = dcv ? dcv.getContext('2d') : null;
+    var baseImg = new Image();
+    var baseReady = false;
+    var sampleCv = document.createElement('canvas');
+    sampleCv.width = 144; sampleCv.height = 256;
+    var sampleCtx = sampleCv.getContext('2d');
+
+    function drawWebs(ctx, w, h) {
+      var sx = w / frameW, sy = h / frameH;
+      ctx.save();
+      ctx.strokeStyle = '#ece6d6';
+      ctx.lineCap = 'round';
+      [[-20, -10, 330, 9], [1300, 60, 300, 8], [40, 1650, 260, 8]].forEach(function (cfg) {
+        var cx = cfg[0], cy = cfg[1], rr = cfg[2], n = cfg[3];
+        ctx.globalAlpha = 0.5;
+        ctx.lineWidth = 2 * sx;
+        for (var i = 0; i < n; i++) {
+          var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+          ctx.beginPath();
+          ctx.moveTo(cx * sx, cy * sy);
+          ctx.lineTo((cx + Math.cos(a) * rr) * sx, (cy + Math.sin(a) * rr) * sy);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 0.4;
+        ctx.lineWidth = 1.5 * sx;
+        for (var k = 1; k <= 4; k++) {
+          var r2 = rr * k / 4;
+          ctx.beginPath();
+          for (var j = 0; j <= n; j++) {
+            var a2 = -Math.PI / 2 + j * 2 * Math.PI / n;
+            var px2 = (cx + Math.cos(a2) * r2) * sx, py2 = (cy + Math.sin(a2) * r2) * sy;
+            if (j === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+          }
+          ctx.closePath();
+          ctx.stroke();
+        }
+      });
+      ctx.restore();
     }
-    applyMask();
+    function resetDirty() {
+      if (!dctx) return;
+      var w = dcv.width, h = dcv.height;
+      dctx.setTransform(1, 0, 0, 1, 0, 0);
+      dctx.globalCompositeOperation = 'source-over';
+      dctx.globalAlpha = 1;
+      dctx.clearRect(0, 0, w, h);
+      if (baseImg && baseImg.complete && baseImg.naturalWidth) {
+        dctx.drawImage(baseImg, 0, 0, w, h);
+      } else {
+        dctx.fillStyle = '#6b5f4a';
+        dctx.fillRect(0, 0, w, h);
+      }
+      drawWebs(dctx, w, h);
+    }
+    function sizeDirty() {
+      if (!dcv) return;
+      var r = frame.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var w = Math.max(320, Math.round(r.width * dpr));
+      var h = Math.max(560, Math.round(r.height * dpr));
+      if (dcv.width !== w || dcv.height !== h) { dcv.width = w; dcv.height = h; }
+      resetDirty();
+    }
+    baseImg.onload = function () { baseReady = true; resetDirty(); };
+    baseImg.onerror = function () { baseReady = true; resetDirty(); };
+    baseImg.src = 'assets/beilin/stele-dirty-base.jpg';
+
     var st = { cleaning: false, done: !!doneAlready, holes: 0, covFrac: 0, lastX: -9999, lastY: -9999, lastPct: -1 };
     if (doneAlready) {
       box.classList.add('is-clean');
@@ -4863,48 +4909,40 @@ var bagBtn = $('#bagBtn');
       var r = frame.getBoundingClientRect();
       if (rag) { rag.style.left = (cx - r.left) + 'px'; rag.style.top = (cy - r.top) + 'px'; }
     }
-    function paintStroke(x, y, px, py) {
-      var sx = x / 1280 * 320, sy = y / 1707 * 427;
-      cctx.globalCompositeOperation = 'destination-out';
-      cctx.lineCap = 'round';
-      cctx.lineJoin = 'round';
-      // 外层软边（半透明宽笔）+ 内层实心笔，边缘更自然
-      cctx.globalAlpha = 0.3;
-      cctx.lineWidth = 62;
-      cctx.beginPath();
-      if (px < -9000) { cctx.moveTo(sx + 0.5, sy); cctx.lineTo(sx, sy); }
-      else { cctx.moveTo(px / 1280 * 320, py / 1707 * 427); cctx.lineTo(sx, sy); }
-      cctx.stroke();
-      cctx.globalAlpha = 0.55;
-      cctx.lineWidth = 50;
-      cctx.beginPath();
-      if (px < -9000) { cctx.moveTo(sx + 0.5, sy); cctx.lineTo(sx, sy); }
-      else { cctx.moveTo(px / 1280 * 320, py / 1707 * 427); cctx.lineTo(sx, sy); }
-      cctx.stroke();
-      cctx.globalAlpha = 1;
-      cctx.lineWidth = 36;
-      cctx.beginPath();
-      if (px < -9000) { cctx.moveTo(sx + 0.5, sy); cctx.lineTo(sx, sy); }
-      else { cctx.moveTo(px / 1280 * 320, py / 1707 * 427); cctx.lineTo(sx, sy); }
-      cctx.stroke();
-      applyMask();
+    function eraseAt(x, y, px, py) {
+      if (!dctx) return;
+      var sx = dcv.width / frameW, sy = dcv.height / frameH;
+      dctx.lineCap = 'round';
+      dctx.lineJoin = 'round';
+      dctx.globalCompositeOperation = 'destination-out';
+      var passes = [[0.3, 62], [0.55, 50], [1, 36]];
+      for (var i = 0; i < passes.length; i++) {
+        dctx.globalAlpha = passes[i][0];
+        dctx.lineWidth = passes[i][1] * sx;
+        dctx.beginPath();
+        if (px < -9000) { dctx.moveTo(x * sx + 0.6, y * sy); dctx.lineTo(x * sx, y * sy); }
+        else { dctx.moveTo(px * sx, py * sy); dctx.lineTo(x * sx, y * sy); }
+        dctx.stroke();
+      }
+      dctx.globalAlpha = 1;
+      dctx.globalCompositeOperation = 'source-over';
     }
     function wipeAt(cx, cy) {
-      if (!st || st.done) return;
+      if (!st || st.done || !baseReady) return;
       var r = frame.getBoundingClientRect();
-      var x = (cx - r.left) / r.width * 1280;
-      var y = (cy - r.top) / r.height * 1707;
-      if (x < 0 || x > 1280 || y < 0 || y > 1707) return;
+      var x = (cx - r.left) / r.width * frameW;
+      var y = (cy - r.top) / r.height * frameH;
+      if (x < 0 || x > frameW || y < 0 || y > frameH) { st.lastX = -9999; return; }
       var px = -9999, py = -9999;
       if (st.lastX > -9000) {
-        px = (st.lastX - r.left) / r.width * 1280;
-        py = (st.lastY - r.top) / r.height * 1707;
+        px = (st.lastX - r.left) / r.width * frameW;
+        py = (st.lastY - r.top) / r.height * frameH;
         if (Math.hypot(x - px, y - py) < 14) return;
       }
       st.lastX = cx; st.lastY = cy;
-      paintStroke(x, y, px, py);
+      eraseAt(x, y, px, py);
       st.holes++;
-      for (var di = 0; di < 3; di++) {
+      if (st.holes % 2 === 0) {
         var puff = document.createElement('i');
         puff.className = 'beilin-dust-puff';
         puff.style.left = (cx - r.left) + 'px';
@@ -4913,13 +4951,15 @@ var bagBtn = $('#bagBtn');
         puff.style.setProperty('--dx', Math.cos(pa) * pd + 'px');
         puff.style.setProperty('--dy', (Math.sin(pa) * pd - 12) + 'px');
         frame.appendChild(puff);
-        setTimeout(function (el) { if (el.parentNode) el.parentNode.removeChild(el); }.bind(null, puff), 1000);
+        setTimeout(function (el) { if (el.parentNode) el.parentNode.removeChild(el); }.bind(null, puff), 900);
       }
-      if (st.holes % 3 === 0) {
-        var data = cctx.getImageData(0, 0, 320, 427).data;
+      if (st.holes % 4 === 0) {
+        sampleCtx.clearRect(0, 0, 144, 256);
+        sampleCtx.drawImage(dcv, 0, 0, 144, 256);
+        var data = sampleCtx.getImageData(0, 0, 144, 256).data;
         var clear = 0;
-        for (var i = 3; i < data.length; i += 4) if (data[i] < 100) clear++;
-        st.covFrac = clear / (320 * 427);
+        for (var di = 3; di < data.length; di += 4) if (data[di] < 100) clear++;
+        st.covFrac = clear / (144 * 256);
         var pct = Math.min(100, Math.round(st.covFrac / 0.36 * 100));
         if (hint && pct !== st.lastPct) { st.lastPct = pct; hint.textContent = '按住抹布擦石碑 · 已擦 ' + pct + '%'; }
         if (st.covFrac >= 0.36) {
@@ -4928,14 +4968,13 @@ var bagBtn = $('#bagBtn');
           if (hint) hint.textContent = '碑已擦净 · 碑林打卡完成';
           if (rag) rag.classList.remove('is-pressed');
           completeTask('beilin');
-          toast('碑林擦碑 · 打卡完成');
+          toast('碑面擦拭 · 完成');
           showBeilinStory();
           return;
         }
       }
-      if (sfx.tick && (st.holes % 4 === 0)) sfx.tick();
-    }
-    frame.addEventListener('pointerdown', function (e) {
+      if (sfx.tick && (st.holes % 6 === 0)) sfx.tick();
+    }    frame.addEventListener('pointerdown', function (e) {
       if (st.done) return;
       st.cleaning = true;
       st.lastX = -9999; st.lastY = -9999;
@@ -4946,9 +4985,16 @@ var bagBtn = $('#bagBtn');
       try { frame.setPointerCapture(e.pointerId); } catch (err) { }
       e.preventDefault();
     });
+    var movePending = null, moveRaf = false;
+    function flushMove() {
+      moveRaf = false;
+      if (movePending) { wipeAt(movePending.x, movePending.y); }
+    }
     frame.addEventListener('pointermove', function (e) {
       placeRag(e.clientX, e.clientY);
-      if (st.cleaning) wipeAt(e.clientX, e.clientY);
+      if (!st.cleaning) return;
+      movePending = { x: e.clientX, y: e.clientY };
+      if (!moveRaf) { moveRaf = true; requestAnimationFrame(flushMove); }
     });
     function endWipe() {
       st.cleaning = false;

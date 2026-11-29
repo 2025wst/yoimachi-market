@@ -5183,7 +5183,7 @@ var bagBtn = $('#bagBtn');
     { id: 'pork', name: '方肉', src: 'assets/tongtian/offer-pork.webp', cls: '' },
     { id: 'duck', name: '烧鸭', src: 'assets/tongtian/offer-duck.webp', cls: '' }
   ];
-  var TONGTIAN_SLOTS = 5;
+  var TONGTIAN_SLOTS = 3;
   function openTongtian() {
     var old = document.getElementById('tongtianScene');
     if (old) old.remove();
@@ -5191,8 +5191,8 @@ var bagBtn = $('#bagBtn');
     box.className = 'tongtian-scene';
     box.id = 'tongtianScene';
     var slotsHtml = '';
-    [10, 30, 50, 70, 90].forEach(function (x, i) {
-      slotsHtml += '<button class="tongtian-scene__slot" type="button" id="ttSlot' + i + '" data-slot="' + i + '" style="left:' + x + '%;width:16%">' + (i + 1) + '</button>';
+    [20, 50, 80].forEach(function (x, i) {
+      slotsHtml += '<button class="tongtian-scene__slot" type="button" id="ttSlot' + i + '" data-slot="' + i + '" style="left:' + x + '%;width:20%">' + (i + 1) + '</button>';
     });
     var cardsHtml = TONGTIAN_OFFERS.map(function (o) {
       return '<button class="tongtian-scene__card ' + o.cls + '" type="button" data-offer="' + o.id + '"><img src="' + o.src + '" alt="' + o.name + '"><span>' + o.name + '</span></button>';
@@ -5204,7 +5204,7 @@ var bagBtn = $('#bagBtn');
         '<div class="tongtian-scene__table" id="tongtianTable"><span class="tongtian-scene__table-hint">点击供台 · 供奉贡品</span></div>' +
         '<div class="tongtian-scene__slots">' + slotsHtml + '</div>' +
       '</div>' +
-      '<p class="tongtian-scene__hint" id="tongtianHint">点击供台 · 供奉贡品（0 / 5）</p>' +
+      '<p class="tongtian-scene__hint" id="tongtianHint">点击供台 · 供奉贡品（0 / 3）</p>' +
       '<button class="tongtian-scene__close" type="button" id="tongtianClose" aria-label="关闭">×</button>' +
       '<div class="tongtian-scene__chooser" id="tongtianChooser" hidden>' +
         '<div class="tongtian-scene__chooser-head"><b>选一样供品</b><button class="tongtian-scene__chooser-close" type="button" id="tongtianChooserClose" aria-label="收起">×</button></div>' +
@@ -5217,7 +5217,7 @@ var bagBtn = $('#bagBtn');
     var table = document.getElementById('tongtianTable');
     var doneAlready = has('tongtian');
     var st = { count: 0, done: !!doneAlready, target: 0 };
-    var slotFilled = [false, false, false, false, false];
+    var slotFilled = (function () { var a = []; for (var k = 0; k < TONGTIAN_SLOTS; k++) a.push(false); return a; })();
     function fillSlot(i, offer) {
       var slot = document.getElementById('ttSlot' + i);
       if (!slot) return;
@@ -5254,7 +5254,7 @@ var bagBtn = $('#bagBtn');
       if (st.done) { toast('供台已经供奉好了'); return; }
       var next = -1;
       for (var k = 0; k < slotFilled.length; k++) { if (!slotFilled[k]) { next = k; break; } }
-      if (next < 0) { toast('五个供位都摆满了'); return; }
+      if (next < 0) { toast('三个供位都摆满了'); return; }
       openChooserFor(next);
     });
     box.querySelectorAll('.tongtian-scene__slot').forEach(function (el) {
@@ -5277,7 +5277,7 @@ var bagBtn = $('#bagBtn');
       closeChooser();
       if (sfx.pop) sfx.pop();
       if (st.count < TONGTIAN_SLOTS) {
-        hint.textContent = '点空供位 · 摆一件贡品（' + st.count + ' / 5）';
+        hint.textContent = '点空供位 · 摆一件贡品（' + st.count + ' / ' + TONGTIAN_SLOTS + '）';
       } else {
         st.done = true;
         closeChooser();

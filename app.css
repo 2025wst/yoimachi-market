@@ -6254,3 +6254,7 @@ body:has(.shop-detail.is-open) .next-step { display: block !important; z-index: 
 .tongtian-scene__frame { transition: transform .3s cubic-bezier(.25,.8,.35,1); }
 .tongtian-scene.is-choosing .tongtian-scene__frame { transform: translateY(-19%) !important; }
 .tongtian-scene.is-choosing .tongtian-scene__slots { z-index: 6; }
+
+/* ===== 通天殿：供位从 5 个改成 3 个（居中，略放大） ===== */
+.tongtian-scene__slot { width: 20% !important; }
+.tongtian-scene__slot img { inset: -12% !important; width: 124% !important; height: 124% !important; }

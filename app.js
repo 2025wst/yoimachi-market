@@ -696,7 +696,6 @@
     });
   }
   function playIntroVideo() {
-    prefetchStreetVideos();
     var ov = document.createElement('div');
     ov.className = 'intro-video';
     // 带海报：网络慢时先显示第一帧，不会黑屏
@@ -1053,13 +1052,21 @@
 
   var prefetchedInner = false;
   function prefetchInnerStreet() {
-    if (prefetchedInner) { return; }
+    if (prefetchedInner) return;
     prefetchedInner = true;
-    setTimeout(function () {
-      var l = document.createElement('link');
-      l.rel = 'prefetch'; l.href = 'assets/inner2d-street.mp4'; l.as = 'video';
-      document.head.appendChild(l);
-    }, 2500);
+    // 等第二幕视频真正播起来、带宽空出来之后再预取第三幕，避免抢带宽
+    var mv = document.getElementById('market2dImg');
+    function later() {
+      setTimeout(function () {
+        var l = document.createElement('link');
+        l.rel = 'prefetch'; l.href = 'assets/inner2d-street.mp4'; l.as = 'video';
+        document.head.appendChild(l);
+      }, 6000);
+    }
+    if (mv && mv.tagName === 'VIDEO' && mv.readyState < 2) {
+      mv.addEventListener('playing', later, { once: true });
+      mv.addEventListener('error', later, { once: true });
+    } else { later(); }
   }
   window.__showNextStep = showNextStep;
 

@@ -5179,7 +5179,7 @@ var bagBtn = $('#bagBtn');
       dctx.lineCap = 'round';
       dctx.lineJoin = 'round';
       dctx.globalCompositeOperation = 'destination-out';
-      var passes = [[0.3, 82], [0.55, 66], [1, 48]];
+      var passes = [[0.3, 200], [0.55, 168], [1, 144]];
       for (var i = 0; i < passes.length; i++) {
         dctx.globalAlpha = passes[i][0];
         dctx.lineWidth = passes[i][1] * sx;
@@ -5224,9 +5224,9 @@ var bagBtn = $('#bagBtn');
         var clear = 0;
         for (var di = 3; di < data.length; di += 4) if (data[di] < 100) clear++;
         st.covFrac = clear / (144 * 256);
-        var pct = Math.min(100, Math.round(st.covFrac / 0.36 * 100));
+        var pct = Math.min(100, Math.round(st.covFrac / 0.5 * 100));
         if (hint && pct !== st.lastPct) { st.lastPct = pct; hint.textContent = '按住抹布擦石碑 · 已擦 ' + pct + '%'; }
-        if (st.covFrac >= 0.36) {
+        if (st.covFrac >= 0.5) {
           st.done = true;
           box.classList.add('is-clean');
           if (hint) hint.textContent = '碑已擦净 · 碑林打卡完成';

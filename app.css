@@ -6420,3 +6420,11 @@ html.is-ios .beilin-hall__bg,
 html.is-ios .tongtian-scene__bg { filter: none !important; }
 html.is-ios .gate-end__glow { filter: none !important; }
 html.is-ios .far-roofs { filter: none !important; }
+
+/* ===== 擦碑：抹布严格跟手 + 擦拭面积按抹布大小重新对齐 ===== */
+.beilin-scene__rag { margin: 0 !important; transform: translate(-50%, -50%) !important; }
+.beilin-scene__rag.is-pressed { transform: translate(-50%, -50%) scale(.96) !important; }
+.beilin-scene__rag.is-rubbing { animation: none !important; }
+@media (max-width: 900px) {
+  .beilin-scene__rag { width: 88px !important; height: 88px !important; }
+}

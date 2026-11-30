@@ -4269,7 +4269,8 @@ var bagBtn = $('#bagBtn');
     shopStage.innerHTML =
       '<div class="clay-shop2">' +
         '<div class="clay-shop2__frame">' +
-          '<img class="clay-shop2__img" src="assets/clay-shop-web.jpg" alt="泥泥狗工坊">' +
+          '<img class="clay-shop2__img" src="assets/clay-shop-web.webp" alt="泥泥狗工坊">' +
+          '<button class="clay-shop2__intro-btn" type="button" id="clayIntroBtn">五色 · 纹饰</button>' +
           dogs +
           '<div class="clay-shop2__info" id="clayShopInfo" hidden>' +
             '<div class="clay-shop2__info-head"><b id="clayInfoName">泥泥狗</b><span class="clay-shop2__info-fold">轻触收起</span></div>' +
@@ -4291,6 +4292,28 @@ var bagBtn = $('#bagBtn');
       '所以，说不定我们来自同一块泥巴。<br>' +
       '我身上这五色——黑红黄青白，正应五行相生相克、阴阳和合。</p>'
     );
+    var introBtn = document.getElementById('clayIntroBtn');
+    if (introBtn) introBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      document.getElementById('clayInfoName').textContent = '淮阳泥泥狗 · 五色与纹饰';
+      document.getElementById('clayInfoIntro').textContent =
+        '淮阳泥泥狗以黑、红、黄、青、白五色为主：\n' +
+        '黑象太初混沌、鸿蒙未开，驱邪护祟、护佑生灵；\n' +
+        '红属火，洋溢盛夏般的炽烈与生命热情；\n' +
+        '黄属土，承载长夏的敦厚与万物丰饶；\n' +
+        '青属木，焕发春日的生机与生长之力；\n' +
+        '白属金，透出秋的纯净、肃杀与收敛。\n' +
+        '五色并置呼应，正是五行相生相克、循环不已，\n' +
+        '亦暗合阴阳和合的传统智慧。';
+      document.getElementById('clayInfoPattern').textContent =
+        '女阴纹：主生殖崇拜；\n' +
+        '太阳纹：庇佑子孙；\n' +
+        '马蹄纹：踏福消灾；\n' +
+        '三角纹：繁衍不息；\n' +
+        '花杂纹：五谷丰登；\n' +
+        '类蝇纹：阴阳交合。';
+      showClayBubble();
+    });
     var info = document.getElementById('clayShopInfo');
     var seenDogs = {};
     document.querySelectorAll('.clay-shop__dog', shopStage).forEach(function (btn) {

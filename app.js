@@ -97,11 +97,11 @@
   var ORDER = ['tiger', 'bun', 'sachet', 'sugar', 'gate', 'tongtian', 'bagua', 'tomb', 'shicao', 'beilin'];
 
   var SPOTS = [
-    { id: 'tongtian', name: '统天殿', x: 47.0, y: 61.5, w: 46, h: 19 },
-    { id: 'bagua', name: '八卦坛', x: 47.0, y: 46.5, w: 24, h: 11, round: true },
-    { id: 'tomb', name: '伏羲陵墓', x: 48.0, y: 32.5, w: 30, h: 15 },
-    { id: 'shicao', name: '蓍草园', x: 48.0, y: 18.5, w: 48, h: 17 },
-    { id: 'beilin', name: '碑林', x: 83.0, y: 44.5, w: 30, h: 23 }
+    { id: 'tongtian', name: '统天殿', x: 49.0, y: 61.0, w: 56, h: 20 },
+    { id: 'bagua', name: '八卦坛', x: 48.0, y: 47.5, w: 26, h: 11, round: true },
+    { id: 'tomb', name: '伏羲陵墓', x: 47.5, y: 33.0, w: 40, h: 15 },
+    { id: 'shicao', name: '蓍草园', x: 47.0, y: 17.0, w: 52, h: 16 },
+    { id: 'beilin', name: '碑林', x: 80.0, y: 51.0, w: 18, h: 14 }
   ];
 
   var INNER_SHOPS = [

@@ -1484,6 +1484,30 @@
         btn.addEventListener('click', function () { showBagua(btn.getAttribute('data-gua'), btn); });
       });
       var infoClose = document.getElementById('baguaInfoClose');
+
+      // 整环命中：点到哪个方位，就出那一卦（比小按钮更跟手、更精确）
+      var GUA_ORDER = ['qian', 'xun', 'kan', 'gen', 'kun', 'zhen', 'li', 'dui'];
+      bp.addEventListener('click', function (e) {
+        if (e.target.closest('button') || e.target.closest('.bagua-photo__info')) return;
+        var frameEl = bp.querySelector('.bagua-photo__frame');
+        if (!frameEl) return;
+        var r = frameEl.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var fx = (e.clientX - r.left) / r.width;
+        var fy = (e.clientY - r.top) / r.height;
+        var dx = (fx - 0.5019) / 0.223;
+        var dy = (fy - 0.4590) / 0.1225;
+        var rn = Math.sqrt(dx * dx + dy * dy);
+        if (rn < 0.50 || rn > 1.62) return;
+        var ang = Math.atan2(dx, -dy) * 180 / Math.PI;
+        if (ang < 0) ang += 360;
+        var gi = Math.floor(((ang + 22.5) % 360) / 45);
+        var gid = GUA_ORDER[gi];
+        var btn = bp.querySelector('.bagua-photo__gua[data-gua="' + gid + '"]');
+        showBagua(gid, btn);
+        sfx.tick();
+      });
+
       var photoClose = document.getElementById('baguaPhotoClose');
       if (infoClose) infoClose.addEventListener('click', function () {
         document.getElementById('baguaInfo').hidden = true;

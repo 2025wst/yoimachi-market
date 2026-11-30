@@ -724,46 +724,32 @@
     });
   }
   // 开场动画播放期间，把第一街道视频先缓冲好：等动画结束进街时视频已经就绪
-  function preloadNextStreetVideo() {
+  // 开场动画期间就让第二幕街景在后台“热身播放”（静音、藏在第二幕里），
+  // 这样玩家进街时画面已经在动，不会出现“先静态、开了店铺再回来才动”的错觉。
+  function warmStreetVideo() {
     try {
       var mv = document.getElementById('market2dImg');
-      if (!mv || mv.tagName !== 'VIDEO' || mv.getAttribute('src') || mv.__blobLoading) return;
+      if (!mv || mv.tagName !== 'VIDEO') return;
       if (!mv.getAttribute('poster') && mv.dataset.poster) mv.setAttribute('poster', mv.dataset.poster);
-      if (!mv.dataset.src) return;
-      var want = preferLowVideo() ? lowSrcOf(mv.dataset.src) : mv.dataset.src;
-      // 开场动画期间就把第二幕街景整段下到本地（Blob），这样进街时不是“先静态、等缓冲才动”
-      if (!('fetch' in window) || !window.URL || !URL.createObjectURL) {
-        mv.preload = 'auto';
+      mv.muted = true;
+      mv.setAttribute('muted', '');
+      mv.preload = 'auto';
+      if (!mv.getAttribute('src') && mv.dataset.src) {
+        var want = preferLowVideo() ? lowSrcOf(mv.dataset.src) : mv.dataset.src;
         mv.setAttribute('src', want);
-        return;
       }
-      mv.__blobLoading = true;
-      var progressive = false;
-      var fallback = function () {
-        if (progressive) return;
-        progressive = true;
-        try {
-          mv.preload = 'auto';
-          if (!mv.getAttribute('src')) mv.setAttribute('src', want);
-        } catch (e) {}
+      var kick = function () {
+        try { var p = mv.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
       };
-      var timer = setTimeout(fallback, 7000); // 网太慢：先用流式播，别让玩家干等
-      fetch(want, { credentials: 'same-origin' }).then(function (r) {
-        if (!r.ok) throw new Error('http ' + r.status);
-        return r.blob();
-      }).then(function (blob) {
-        clearTimeout(timer);
-        if (progressive || mv.currentSrc) return; // 已经开始流式播放，就不换源，避免闪一下
-        try {
-          var url = URL.createObjectURL(blob);
-          mv.__blobUrl = url;
-          mv.preload = 'auto';
-          mv.setAttribute('src', url);
-          mv.load();
-        } catch (e) { fallback(); }
-      }).catch(function () { clearTimeout(timer); fallback(); });
+      kick();
+      if (!mv.__warmHooked) {
+        mv.__warmHooked = true;
+        mv.addEventListener('loadeddata', kick);
+        mv.addEventListener('canplay', kick);
+      }
     } catch (e) {}
   }
+  function preloadNextStreetVideo() { warmStreetVideo(); }
   function playIntroVideo() {
     // 只有网络快（4G 及以上）才提前预取，慢网不抢带宽
     try {

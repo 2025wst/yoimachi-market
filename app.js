@@ -1355,15 +1355,15 @@
 
   // 开始页：海报按 cover 铺满后，换算红色「游览」按钮在屏幕上的真实位置
   var INTRO_IMG_W = 1152, INTRO_IMG_H = 2048;
-  var INTRO_BTN = { l: 0.2925, t: 0.835, w: 0.4167, h: 0.0688 }; // 图片内百分比（实测）
+  var INTRO_BTN = { l: 0.2891, t: 0.8384, w: 0.4244, h: 0.0620 }; // 图片内百分比（实测）
   function layoutIntroHot() {
     var btn = document.getElementById('enterBtn');
     if (!btn) return;
     var W = window.innerWidth, H = window.innerHeight;
-    var scale = Math.max(W / INTRO_IMG_W, H / INTRO_IMG_H);
+    var scale = Math.min(W / INTRO_IMG_W, H / INTRO_IMG_H);
     var dispW = INTRO_IMG_W * scale, dispH = INTRO_IMG_H * scale;
     var offX = (W - dispW) / 2, offY = (H - dispH) / 2;
-    // 左右各留 1.2% 余量，手指更好点
+    // 封面 contain 完整显示，热区按 min 缩放换算；左右各留 1.2% 余量
     var padX = INTRO_IMG_W * 0.012 * scale, padY = INTRO_IMG_H * 0.010 * scale;
     var l = offX + INTRO_BTN.l * dispW - padX;
     var t = offY + INTRO_BTN.t * dispH - padY;

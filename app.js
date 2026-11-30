@@ -4276,6 +4276,7 @@ var bagBtn = $('#bagBtn');
             '<div class="clay-shop2__info-head"><b id="clayInfoName">泥泥狗</b><span class="clay-shop2__info-fold">轻触收起</span></div>' +
             '<p id="clayInfoIntro"></p>' +
             '<p id="clayInfoPattern"></p>' +
+            '<button class="clay-shop2__finish" id="clayFinishBtn" type="button" hidden>六只小狗都听完了 · 收下泥泥狗挂件</button>' +
           '</div>' +
         '</div>' +
         '<p class="clay-shop2__hint" id="clayShopHint">点台面上的小狗，听它们讲自己的故事（0 / 6）</p>' +
@@ -4314,6 +4315,17 @@ var bagBtn = $('#bagBtn');
         '类蝇纹：阴阳交合。';
       showClayBubble();
     });
+    var finishBtn = document.getElementById('clayFinishBtn');
+    if (finishBtn) finishBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (state.sugar) return;
+      showClayCheckin();
+    });
+    var hintEl = document.getElementById('clayShopHint');
+    if (hintEl) hintEl.addEventListener('click', function () {
+      if (state.sugar) return;
+      if (Object.keys(seenDogs).length >= CLAY_SHOP_DOGS.length) showClayCheckin();
+    });
     var info = document.getElementById('clayShopInfo');
     var seenDogs = {};
     document.querySelectorAll('.clay-shop__dog', shopStage).forEach(function (btn) {
@@ -4328,7 +4340,9 @@ var bagBtn = $('#bagBtn');
         seenDogs[id] = true;
         updateClayHint();
         if (Object.keys(seenDogs).length >= CLAY_SHOP_DOGS.length && !state.sugar) {
-          setTimeout(function () { showClayCheckin(); }, 420);
+          // 不再自动跳转：等玩家看完第 6 只，再手动点“收下泥泥狗挂件”
+          var fb = document.getElementById('clayFinishBtn');
+          if (fb) fb.hidden = false;
         }
       });
     });
@@ -4338,7 +4352,7 @@ var bagBtn = $('#bagBtn');
       var n = Object.keys(seenDogs).length;
       var total = CLAY_SHOP_DOGS.length;
       if (n >= total) {
-        hint.innerHTML = '六只小狗都听完了 · 收下挂件吧';
+        hint.innerHTML = '六只小狗都听完了 · 点下面的「收下泥泥狗挂件」';
       } else {
         hint.innerHTML = '点台面上的小狗，听它们讲自己的故事（' + n + ' / ' + total + '）';
       }

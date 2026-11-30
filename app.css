@@ -6448,3 +6448,14 @@ html.is-ios .far-roofs { filter: none !important; }
   box-shadow: 0 3px 10px rgba(60, 40, 20, .18);
 }
 .clay-shop2__intro-btn:active { background: rgba(246, 232, 208, .96); }
+
+/* 泥泥狗工坊：六只听完后的“收下挂件”按钮（不自动跳转，给玩家看完第 6 只的时间） */
+.clay-shop2__finish {
+  display: block; width: 100%; margin: 10px 0 2px; padding: 11px 14px;
+  border-radius: 999px; border: 1px solid rgba(150, 44, 30, .5); cursor: pointer;
+  background: linear-gradient(180deg, #a83222, #8a2118);
+  color: #fdf3df; font-family: var(--font-serif); font-size: 14px; letter-spacing: .1em;
+  box-shadow: 0 6px 16px -6px rgba(90, 26, 16, .55);
+}
+.clay-shop2__finish[hidden] { display: none; }
+.clay-shop2__finish:active { background: linear-gradient(180deg, #8f2a1b, #772014); }

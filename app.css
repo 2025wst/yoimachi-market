@@ -3965,8 +3965,8 @@ h1, h2, h3, .intro__title, .act-title h2, .panel__title,
 /* ================= 八卦坛：整屏八卦图 + 卦象解释 ================= */
 .bagua-photo { position: fixed; inset: 0; z-index: 98; display: grid; place-items: center; background: #17100a; overflow: hidden; }
 .bagua-photo[hidden] { display: none; }
-.bagua-photo__bg { position: absolute; inset: -4%; background: url(assets/bagua-altar.webp) center / cover no-repeat; filter: blur(26px) brightness(.5) saturate(.85); }
-.bagua-photo__frame { position: relative; width: min(100vw, 100vh); aspect-ratio: 1 / 1; }
+.bagua-photo__bg { position: absolute; inset: -4%; background: url(assets/bagua-altar-v2.webp) center / cover no-repeat; filter: blur(26px) brightness(.5) saturate(.85); }
+.bagua-photo__frame { position: relative; width: min(100vw, calc(100vh * 1344 / 1792)); aspect-ratio: 1344 / 1792; }
 .bagua-photo__img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .bagua-photo__gua { position: absolute; z-index: 2; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 10px; transition: box-shadow .2s, background .2s; }
 .bagua-photo__gua:hover, .bagua-photo__gua:focus-visible { outline: none; background: rgba(255,235,190,.16); box-shadow: 0 0 0 2px rgba(200,149,46,.65), 0 0 22px rgba(255,210,130,.35); }
@@ -6432,3 +6432,8 @@ html.is-ios .far-roofs { filter: none !important; }
 /* 统天殿新背景：供品落地阴影，避免"悬浮"观感 */
 .tongtian-scene__slot img { filter: drop-shadow(0 10px 14px rgba(50,24,0,.45)); }
 .tongtian-scene__slot.is-filled { border-color: rgba(255,226,170,.45); }
+
+/* ===== 八卦坛（新图 1344x1792）：太极热区按新图重心 ===== */
+.bagua-photo__taiji { left: 38.6% !important; top: 40.3% !important; width: 23.1% !important; height: 11.2% !important; }
+.bagua-photo__frame { width: min(100vw, calc(100vh * 1344 / 1792)) !important; aspect-ratio: 1344 / 1792 !important; }
+.bagua-photo__img { object-fit: cover !important; }

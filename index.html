@@ -39,11 +39,11 @@
       setTimeout(reveal, 8000);
     })();
   </script>
+<link rel="preload" as="image" href="assets/intro-cover-v2-800.webp" imagesrcset="assets/intro-cover-v2-800.webp 800w, assets/intro-cover-v2.webp 1000w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="tokens.css?v=20261125c">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238c2f28'/%3E%3Ctext x='32' y='45' font-size='34' font-family='serif' text-anchor='middle' fill='%23f6e7c8'%3E%E6%98%8A%3C/text%3E%3C/svg%3E">
-  <link rel="prefetch" href="assets/intro-transition-v3.mp4">
-  <link rel="stylesheet" href="app.css?v=2026112776" onload="window.__revealBoot&&window.__revealBoot()">
+  <link rel="stylesheet" href="app.css?v=2026112777" onload="window.__revealBoot&&window.__revealBoot()">
 </head>
 <body>
 <p id="bootTip" aria-hidden="true"><span>载入中</span></p>
@@ -303,7 +303,7 @@
 
     <div class="intro-start">
       <div class="intro-start__frame">
-        <img class="intro-start__img" src="assets/intro-cover-v2.webp" alt="太昊陵 · 一陵承文脉，一庙忆羲皇" decoding="async">
+        <img class="intro-start__img" src="assets/intro-cover-v2.webp" srcset="assets/intro-cover-v2-800.webp 800w, assets/intro-cover-v2.webp 1000w" sizes="100vw" fetchpriority="high" alt="太昊陵 · 一陵承文脉，一庙忆羲皇" decoding="async" onload="this.classList.add('is-loaded')">
         <button class="intro-start__hot" type="button" id="enterBtn" disabled aria-label="游览">
           <span class="enter-loading">正在载入场景…</span>
         </button>
@@ -848,6 +848,19 @@
   <div class="veil" id="veil" aria-hidden="true"></div>
 </div>
 
+<script id="coverFallback">
+  (function () {
+    function mark(img) {
+      if (!img) return;
+      if (img.complete && img.naturalWidth > 0) img.classList.add('is-loaded');
+      img.addEventListener('load', function () { img.classList.add('is-loaded'); });
+      img.addEventListener('error', function () { img.classList.add('is-loaded'); });
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      mark(document.querySelector('.intro-start__img'));
+    });
+  })();
+</script>
 <script src="app.js?v=2026112774" defer></script>
 <div class="clay3d" id="clay3d" aria-hidden="true">
   <canvas id="clay3dCanvas"></canvas>
@@ -922,5 +935,19 @@
     </div>
     <button class="pray-page__close" type="button" id="prayCardClose" aria-label="关闭">×</button>
   </div>
+<script>
+  // 等封面首屏稳定后再预取开场视频，避免和封面抢带宽
+  (function () {
+    var done = false;
+    function prefetchIntro() {
+      if (done) return; done = true;
+      var l = document.createElement('link');
+      l.rel = 'prefetch'; l.href = 'assets/intro-transition-v3.mp4'; l.as = 'video';
+      document.head.appendChild(l);
+    }
+    window.addEventListener('load', function () { setTimeout(prefetchIntro, 1400); });
+    setTimeout(prefetchIntro, 6000);
+  })();
+</script>
 </body>
 </html>

@@ -6463,3 +6463,9 @@ html.is-ios .far-roofs { filter: none !important; }
 /* ===== 新版封面（1152x2048 完整海报）：完整显示 + 热区对齐图上的「游览」按钮 ===== */
 .intro-start__img { object-fit: contain !important; object-position: center center !important; }
 .intro-start__hot { left: 28.9%; top: 83.8%; width: 42.4%; height: 6.2%; }
+
+/* ===== 冷启动：封面先用 24px 微缩图占位（LQIP），大图加载完再淡入 ===== */
+.intro-start { background-image: url('data:image/webp;base64,UklGRhICAABXRUJQVlA4IAYCAACQDACdASooAEcAPu1mqE4ppaOiLvSc+TAdiWMAxggNRe6ud3YoARF4bmVCgXOicKX4mpuarZY2kWhwmZNItijGYj3kiDJb/dCQ65ar97luEWisOwYcY3v5gS5kL44z80E9MM7lnVBtRKh12PQAAP7f7aRkgm5SovUcikRv+vZba1aHNjMNpOAH0BcaEBNg66ggMLNf61mUnYPetFkSocgXNMTvR+ToBGB4rDOfsLvWhHWbePUQaWfo34dQ7TQkvnC0ZoWqCBEsBjiybW6lgmTXR5iQ9u+YFFyzo3B4au0ct6nSdq+ivufvvkIS28HbRPeqlU/IIZtS1gY/08fnJceeehubPUEp8mXubCCyWhIm2mOm1EjwWdc/0Al+mhiCNZbQhPfgme3bxeNvNQU1zp5/e6lWAOy0RiEPXWU26vFiaIVErXH+ilePGFpmAJ+xtvBWp8ZJ1P1HagyrFwEEcR1KshPYMkbpZgKm+ejulDDGEGsDJeMoTLMp9l30OGkRegSWANtWSVnLvAhnAeyif60Sx2OkxaesIrF5tTBZoiSe1X+cAhwr/k98uaau1n6XpbnHjlGYJbYEvupHSXlW4nbFUXFsSHZt0rDawhr/PGAlqa/1ut5civnhLU/XYrdx6E7kKI4w5LrtFQiTTFhZBMaooR4GGTOLXyFenc0Ih26KzXGAAAAAAA=='); background-size: cover; background-position: center center; background-repeat: no-repeat; }
+.intro-start__img { opacity: 0; transition: opacity .4s ease; }
+.intro-start__img.is-loaded { opacity: 1; }
+.intro-start__img[src] { -webkit-user-drag: none; }

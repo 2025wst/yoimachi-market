@@ -1241,7 +1241,7 @@
 
   /* ---------------- 祈福 ---------------- */
   var PRAY_WISHES = [
-    'assets/pray/wish-1.webp', 'assets/pray/wish-2.webp', 'assets/pray/wish-3.jpg',
+    'assets/pray/wish-1.jpg', 'assets/pray/wish-2.jpg', 'assets/pray/wish-3.jpg',
     'assets/pray/wish-4.jpg', 'assets/pray/wish-5.jpg', 'assets/pray/wish-6.jpg',
     'assets/pray/wish-7.jpg', 'assets/pray/wish-8.jpg', 'assets/pray/wish-9.jpg'
   ];
@@ -1251,7 +1251,7 @@
   function preloadPrayAssets() {
     if (prayPreloaded) return;
     prayPreloaded = true;
-    ['assets/pray/tree.webp', 'assets/pray/wish-1.webp'].forEach(function (src) {
+    ['assets/pray/tree.jpg', 'assets/pray/wish-1.jpg'].forEach(function (src) {
       var im = new Image();
       im.decoding = 'async';
       im.src = src;
@@ -1391,12 +1391,12 @@
     'assets/tiger/jigsaw/6.jpg', 'assets/tiger/jigsaw/7.jpg', 'assets/tiger/jigsaw/8.jpg',
     'assets/tiger/plush-source.jpg', 'assets/bun/bun-main.jpg'
   ];
-  var ACT3_IMAGES = ['assets/clay-shop-web.webp', 'assets/gate-closeup.jpg',
+  var ACT3_IMAGES = ['assets/clay-shop-web.jpg', 'assets/gate-closeup.jpg',
     'assets/gate-door-left.jpg', 'assets/gate-door-right.jpg'];
   var ACT4_IMAGES = [
-    'assets/beilin/stele.webp', 'assets/beilin/pavilion.webp',
-    'assets/tomb/tomb-before.webp', 'assets/tomb/tomb-after.webp',
-    'assets/shicao/garden.webp', 'assets/tongtian/hall.webp', 'assets/bagua-altar.webp'
+    'assets/beilin/stele.jpg', 'assets/beilin/pavilion.jpg',
+    'assets/tomb/tomb-before.jpg', 'assets/tomb/tomb-after.jpg',
+    'assets/shicao/garden.jpg', 'assets/tongtian/hall.jpg', 'assets/bagua-altar.jpg'
   ];
   // 图片没加载完时先淡入，避免中途露黑底
   function fadeInWhenReady(img) {
@@ -1925,7 +1925,7 @@
       ctx.textBaseline = 'alphabetic';
       ctx.fillText(certDateText(), Math.round(w * 0.757), Math.round(h * 0.795));
     };
-    img.src = 'assets/cert-scroll.webp';
+    img.src = 'assets/cert-scroll.jpg';
   }
 
 
@@ -1941,7 +1941,7 @@
     ov.setAttribute('aria-label', '感谢体验');
     ov.innerHTML =
       '<div class="ending-page__frame">' +
-        '<img class="ending-page__img" src="assets/ending/thanks2-clean.webp" alt="感谢体验 · 淮阳太昊陵">' +
+        '<img class="ending-page__img" src="assets/ending/thanks2-clean.jpg" alt="感谢体验 · 淮阳太昊陵">' +
         '<div class="ending-type">' +
           '<p class="ending-type__sub" id="endingSub"></p>' +
           '<p class="ending-type__body" id="endingBody"></p>' +
@@ -2503,7 +2503,7 @@
       '<g id="plushTray"><rect x="606" y="42" width="268" height="536" rx="20" fill="#d8c7ae" stroke="#b49a79" stroke-width="2"/><rect x="616" y="52" width="248" height="516" rx="14" fill="#e6d7c0"/><text x="740" y="76" text-anchor="middle" font-family="Kaiti,STKaiti,serif" font-size="17" fill="#8a6a55" letter-spacing="3">裁片 · 拖到左边</text></g>' +
       outline +
       '<g id="plushTiger" filter="url(#pieceShadow)">' + pieceHtml + '</g>' +
-      '<image id="plushPhoto" href="assets/tiger/tiger-photo.webp" x="150" y="40" width="600" height="520" preserveAspectRatio="xMidYMid slice" opacity="0"/>' +
+      '<image id="plushPhoto" href="assets/tiger/tiger-photo.jpg" x="150" y="40" width="600" height="520" preserveAspectRatio="xMidYMid slice" opacity="0"/>' +
       '<g id="plushCotton"><circle class="fluff f1" cx="360" cy="330" r="30" fill="#fbf6ea"/><circle class="fluff f2" cx="430" cy="360" r="35" fill="#f7efdf"/><circle class="fluff f3" cx="400" cy="300" r="24" fill="#fffaf0"/></g>' +
       '</svg>' +
       '<p class="plush-tip" id="plushTip">把裁片从托盘中拖到左边虚线位置；七片摆好，小布老虎就做好了。</p>' +
@@ -2526,7 +2526,7 @@
     if (_cue0) _cue0.remove();
     $('#shopDetailKicker').textContent = '集市 · 瑞虎坊';
     $('#shopDetailTitle').textContent = '拼一只布老虎';
-    $('#shopDetailDesc').innerHTML = '把左边需要的裁片从托盘拖到虚线位置；七片摆好，小布老虎就做好了。 <a class="shop-pattern-link" href="assets/pattern/tiger-pattern.webp" target="_blank" rel="noopener">看 DIY 裁片图纸 →</a>';
+    $('#shopDetailDesc').innerHTML = '把左边需要的裁片从托盘拖到虚线位置；七片摆好，小布老虎就做好了。 <a class="shop-pattern-link" href="assets/pattern/tiger-pattern.png" target="_blank" rel="noopener">看 DIY 裁片图纸 →</a>';
     shopProgressLabel.textContent = '拼装';
     shopProgress.textContent = '0 / ' + PLUSH_TOTAL;
     shopActions.innerHTML = '';
@@ -2704,7 +2704,7 @@
     $('#shopDetailDesc').textContent = '布老虎已经收进你的背包。';
     shopProgressLabel.textContent = '收藏';
     shopProgress.textContent = '已收进背包';
-    shopStage.innerHTML = '<div class="shop-done"><img class="plush-done-img" src="assets/tiger/tiger-photo.webp" alt="做好的布老虎玩偶"><div class="plush-done__replay"><button class="btn btn--ghost" type="button" data-replay="plush">再拼一只</button></div><p class="shop-done__name">布老虎玩偶</p><p class="shop-done__meta">布老虎 · 已收进背包</p></div>';
+    shopStage.innerHTML = '<div class="shop-done"><img class="plush-done-img" src="assets/tiger/tiger-photo.jpg" alt="做好的布老虎玩偶"><div class="plush-done__replay"><button class="btn btn--ghost" type="button" data-replay="plush">再拼一只</button></div><p class="shop-done__name">布老虎玩偶</p><p class="shop-done__meta">布老虎 · 已收进背包</p></div>';
     shopActions.innerHTML = '<button class="btn btn--ghost" type="button" data-replay="plush">再拼一只</button><button class="btn btn--primary" type="button" data-close-shop>收进背包 · 回街市</button>';
     $$('[data-close-shop]', shopActions).forEach(function (el) { el.addEventListener('click', closeShopDetail); });
   }
@@ -2747,7 +2747,7 @@
           '<img class="tiger3-design" src="assets/tiger2/design2.jpg" alt="布老虎纸样">' +
           '<svg class="tiger3-thread" id="tiger3Thread" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>' +
           dots +
-          '<div class="tiger3-done" id="tiger3Done"><img src="assets/tiger2/finished.webp" alt="缝好的布老虎"></div>' +
+          '<div class="tiger3-done" id="tiger3Done"><img src="assets/tiger2/finished.png" alt="缝好的布老虎"></div>' +
         '</div>' +
         '<p class="tiger3-progress" id="tiger3Progress">已缝 0 / ' + TIGER3_DOTS.length + ' 针</p>' +
         '<p class="tiger3-hint">按编号顺序点虚线针脚；点错会提示你。</p>' +
@@ -2829,15 +2829,15 @@
             '<div class="tiger2-slot tiger2-slot--c2" data-slot="c2" data-need="yellow"></div>' +
             '<div class="tiger2-slot tiger2-slot--c3" data-slot="c3" data-need="red"></div>' +
             '<div class="tiger2-slot tiger2-slot--c4" data-slot="c4" data-need="red"></div>' +
-            '<div class="tiger2-final" id="tiger2Final"><img src="assets/tiger2/finished.webp" alt="拼好的布老虎"></div>' +
+            '<div class="tiger2-final" id="tiger2Final"><img src="assets/tiger2/finished.png" alt="拼好的布老虎"></div>' +
           '</div>' +
         '</div>' +
         '<div class="tiger2-tray">' +
           '<p class="tiger2-cap">布片 · 拖到设计图上</p>' +
           '<div class="tiger2-pieces" id="tiger2Pieces">' +
             '<button class="tiger2-piece" type="button" data-piece="sil" data-type="silhouette"><img src="assets/tiger2/paper.png" alt=""><span>纸样</span></button>' +
-            '<button class="tiger2-piece" type="button" data-piece="bodyL" data-type="bodyL"><img src="assets/tiger2/body-left.webp" alt=""><span>左半身</span></button>' +
-            '<button class="tiger2-piece" type="button" data-piece="bodyR" data-type="bodyR"><img src="assets/tiger2/body-right.webp" alt=""><span>右半身</span></button>' +
+            '<button class="tiger2-piece" type="button" data-piece="bodyL" data-type="bodyL"><img src="assets/tiger2/body-left.png" alt=""><span>左半身</span></button>' +
+            '<button class="tiger2-piece" type="button" data-piece="bodyR" data-type="bodyR"><img src="assets/tiger2/body-right.png" alt=""><span>右半身</span></button>' +
             '<button class="tiger2-piece" type="button" data-piece="yellow1" data-type="yellow"><img src="assets/tiger2/circle-yellow.png" alt=""><span>黄布片</span></button>' +
             '<button class="tiger2-piece" type="button" data-piece="red1" data-type="red"><img src="assets/tiger2/circle-red.png" alt=""><span>红布片</span></button>' +
             '<button class="tiger2-piece" type="button" data-piece="yellow2" data-type="yellow"><img src="assets/tiger2/circle-yellow.png" alt=""><span>黄布片</span></button>' +
@@ -2952,7 +2952,7 @@
     $('#shopDetailDesc').textContent = '七片裁片摆好，一只布老虎就做好了。收进背包，带回街市。';
     shopProgressLabel.textContent = '收藏';
     shopProgress.textContent = '已收进背包';
-    shopStage.innerHTML = '<div class="tiger2-done"><img src="assets/tiger2/finished.webp" alt="布老虎"><p class="tiger2-done__name">布老虎 · 已拼好</p></div>';
+    shopStage.innerHTML = '<div class="tiger2-done"><img src="assets/tiger2/finished.png" alt="布老虎"><p class="tiger2-done__name">布老虎 · 已拼好</p></div>';
     shopActions.innerHTML = '<button class="btn btn--ghost" type="button" data-replay="tiger">再拼一只</button><button class="btn btn--primary" type="button" data-close-shop>收进背包 · 回街市</button>';
     document.querySelectorAll('[data-close-shop]', shopActions).forEach(function (el) { el.addEventListener('click', closeShopDetail); });
   }
@@ -3282,11 +3282,11 @@
   function bagSachetSVG() {
     var g = state.sachet || { hue: 0 };
     var hue = (g && typeof g.hue === 'number') ? g.hue : 0;
-    return '<img class="bag-sachet-img" src="assets/sachet/sachet.webp" alt="手作香囊" style="filter:hue-rotate(' + hue + 'deg)">';
+    return '<img class="bag-sachet-img" src="assets/sachet/sachet.png" alt="手作香囊" style="filter:hue-rotate(' + hue + 'deg)">';
   }
 
   function bagClaySVG() {
-    return '<img class="bag-clay-img" src="assets/clay-charm.webp" alt="泥泥狗挂件">';
+    return '<img class="bag-clay-img" src="assets/clay-charm.png" alt="泥泥狗挂件">';
   }
 
   function renderBag() {
@@ -3338,7 +3338,7 @@ var bagBtn = $('#bagBtn');
     { key: 'mint', name: '薄荷', img: 'assets/sachet/herb-mint.jpg' },
     { key: 'baizhi', name: '白芷', img: 'assets/sachet/herb-baizhi.jpg' },
     { key: 'chenpi', name: '陈皮', img: 'assets/sachet/herb-chenpi.jpg' },
-    { key: 'sandal', name: '檀香', img: 'assets/sachet/herb-sandal.webp' },
+    { key: 'sandal', name: '檀香', img: 'assets/sachet/herb-sandal.jpg' },
     { key: 'lavender', name: '薰衣草', img: 'assets/sachet/herb-lavender.jpg' },
     { key: 'chamomile', name: '洋甘菊', img: 'assets/sachet/herb-chamomile.jpg' }
   ];
@@ -3417,7 +3417,7 @@ var bagBtn = $('#bagBtn');
     }).join('');
     shopStage.innerHTML = '<div class="sachet2-game">' +
       '<div class="sachet2-left">' +
-        '<div class="sachet2-scene" id="sachet2Scene"><img class="sachet2-img" id="sachet2Img" src="assets/sachet/sachet-cutout.webp" alt="香囊" style="filter:' + sachetHueFilter() + '"></div>' +
+        '<div class="sachet2-scene" id="sachet2Scene"><img class="sachet2-img" id="sachet2Img" src="assets/sachet/sachet-cutout.png" alt="香囊" style="filter:' + sachetHueFilter() + '"></div>' +
         '<p class="sachet2-fill" id="sachet2Fill">已放入 0 / 3 味香药</p>' +
         '<p class="sachet2-result" id="sachet2Result" hidden></p>' +
         '<p class="sachet-label">囊袋颜色</p>' +
@@ -3621,16 +3621,16 @@ var bagBtn = $('#bagBtn');
     };
     var finishWithSrc = function (src) { sachetImg.src = src; };
     if (typeof fetch === 'function') {
-      fetch('assets/sachet/sachet-cutout.webp').then(function (r) { return r.blob(); })
+      fetch('assets/sachet/sachet-cutout.png').then(function (r) { return r.blob(); })
         .then(function (b) {
           var fr = new FileReader();
           fr.onload = function () { finishWithSrc(fr.result); };
-          fr.onerror = function () { finishWithSrc('assets/sachet/sachet-cutout.webp'); };
+          fr.onerror = function () { finishWithSrc('assets/sachet/sachet-cutout.png'); };
           fr.readAsDataURL(b);
         })
-        .catch(function () { finishWithSrc('assets/sachet/sachet-cutout.webp'); });
+        .catch(function () { finishWithSrc('assets/sachet/sachet-cutout.png'); });
     } else {
-      finishWithSrc('assets/sachet/sachet-cutout.webp');
+      finishWithSrc('assets/sachet/sachet-cutout.png');
     }
   }
 
@@ -3638,7 +3638,7 @@ var bagBtn = $('#bagBtn');
   function ensureSachetCardBg() {
     if (sachetCardBg) return sachetCardBg;
     sachetCardBg = new Image();
-    sachetCardBg.src = 'assets/sachet/sachet-frame.webp';
+    sachetCardBg.src = 'assets/sachet/sachet-frame.jpg';
     return sachetCardBg;
   }
 
@@ -3782,7 +3782,7 @@ var bagBtn = $('#bagBtn');
     var hue = (typeof g.hue === 'number') ? g.hue : 0;
     shopStage.innerHTML = '<div class="sachet2-game sachet2-game--done">' +
       '<div class="sachet2-left">' +
-        '<div class="sachet2-scene"><img class="sachet2-img is-done" src="assets/sachet/sachet-cutout.webp" alt="香囊" style="filter:hue-rotate(' + hue + 'deg)"></div>' +
+        '<div class="sachet2-scene"><img class="sachet2-img is-done" src="assets/sachet/sachet-cutout.png" alt="香囊" style="filter:hue-rotate(' + hue + 'deg)"></div>' +
         '<p class="sachet2-fill">已放入 3 / 3 味香药</p>' +
         '<p class="sachet2-done-meta">' + (g.colorName || '藕粉') + ' 囊袋</p>' +
       '</div>' +
@@ -4269,7 +4269,7 @@ var bagBtn = $('#bagBtn');
     shopStage.innerHTML =
       '<div class="clay-shop2">' +
         '<div class="clay-shop2__frame">' +
-          '<img class="clay-shop2__img" src="assets/clay-shop-web.webp" alt="泥泥狗工坊">' +
+          '<img class="clay-shop2__img" src="assets/clay-shop-web.jpg" alt="泥泥狗工坊">' +
           dogs +
           '<div class="clay-shop2__info" id="clayShopInfo" hidden>' +
             '<div class="clay-shop2__info-head"><b id="clayInfoName">泥泥狗</b><span class="clay-shop2__info-fold">轻触收起</span></div>' +
@@ -4359,7 +4359,7 @@ var bagBtn = $('#bagBtn');
     box.className = 'clay-checkin';
     box.id = 'clayCheckin';
     box.innerHTML =
-      '<img class="clay-checkin__img" src="assets/clay/clay-checkin-bg.webp" alt="打卡成功 · 泥泥狗挂件">' +
+      '<img class="clay-checkin__img" src="assets/clay/clay-checkin-bg.jpg" alt="打卡成功 · 泥泥狗挂件">' +
       '<button class="clay-checkin__hot" type="button" id="clayCheckinBtn" aria-label="收入纪念背包">收入纪念背包</button>';
     document.body.appendChild(box);
     var _gb = document.getElementById('globalBack');
@@ -4885,8 +4885,8 @@ var bagBtn = $('#bagBtn');
      ============================================================ */
   var bun4Game = null;
   var BUN4_FRAMES = [
-    'assets/bun/frame0.webp', 'assets/bun/frame1.webp', 'assets/bun/frame2.webp',
-    'assets/bun/frame3.webp', 'assets/bun/frame4.webp', 'assets/bun/frame5.jpg', 'assets/bun/frame6.jpg'
+    'assets/bun/frame0.jpg', 'assets/bun/frame1.jpg', 'assets/bun/frame2.jpg',
+    'assets/bun/frame3.jpg', 'assets/bun/frame4.jpg', 'assets/bun/frame5.jpg', 'assets/bun/frame6.jpg'
   ];
   function buildBun() {
     $('#shopDetailKicker').textContent = '集市 · 馍香坊';
@@ -5187,7 +5187,7 @@ var bagBtn = $('#bagBtn');
     box.innerHTML =
       '<div class="beilin-scene__bg"></div>' +
       '<div class="beilin-scene__frame" id="beilinFrame">' +
-        '<img class="beilin-scene__clean" src="assets/beilin/stele.webp" alt="太昊陵碑林石碑">' +
+        '<img class="beilin-scene__clean" src="assets/beilin/stele.jpg" alt="太昊陵碑林石碑">' +
         '<div class="beilin-scene__dirty" id="beilinDirty"><canvas class="beilin-scene__dirty-cv" id="beilinDirtyCv" aria-hidden="true"></canvas></div>' +
         '<div class="beilin-scene__rag" id="beilinRag">' + beilinRagSVG() + '</div>' +
       '</div>' +
@@ -5391,7 +5391,7 @@ var bagBtn = $('#bagBtn');
     box.innerHTML =
       '<div class="beilin-hall__bg"></div>' +
       '<div class="beilin-hall__frame">' +
-        '<img class="beilin-hall__img" src="assets/beilin/pavilion.webp" alt="碑林碑亭">' +
+        '<img class="beilin-hall__img" src="assets/beilin/pavilion.jpg" alt="碑林碑亭">' +
         '<button class="beilin-hall__stele" type="button" id="beilinHallStele" aria-label="走近石碑"></button>' +
       '</div>' +
       '<p class="beilin-hall__hint">点击亭中石碑 · 走近细看</p>' +
@@ -5428,7 +5428,7 @@ var bagBtn = $('#bagBtn');
     box.innerHTML =
       '<div class="shicao-scene__bg"></div>' +
       '<div class="shicao-scene__frame">' +
-        '<img class="shicao-scene__img" src="assets/shicao/garden.webp" alt="蓍草园">' +
+        '<img class="shicao-scene__img" src="assets/shicao/garden.jpg" alt="蓍草园">' +
         '<button class="shicao-scene__hot" type="button" id="shicaoHot" aria-label="细看园中蓍草"></button>' +
       '</div>' +
       '<p class="shicao-scene__hint">点击园中蓍草 · 细看神草</p>' +
@@ -5450,7 +5450,7 @@ var bagBtn = $('#bagBtn');
     box.innerHTML =
       '<div class="shicao-intro__card" role="dialog" aria-label="蓍草介绍">' +
         '<button class="shicao-intro__close" type="button" id="shicaoIntroClose" aria-label="关闭">×</button>' +
-        '<img class="shicao-intro__herb" src="assets/shicao/herb.webp" alt="蓍草">' +
+        '<img class="shicao-intro__herb" src="assets/shicao/herb.jpg" alt="蓍草">' +
         '<p class="shicao-intro__kicker">陵庙 · 蓍草园</p>' +
         '<h3 class="shicao-intro__title">蓍草 · 神草</h3>' +
         '<p class="shicao-intro__text">蓍草是菊科多年生草本植物，相传伏羲曾以蓍草揲蓍画卦，因此被称作“神草”。</p>' +
@@ -5478,11 +5478,11 @@ var bagBtn = $('#bagBtn');
     var box = document.createElement('div');
     box.className = 'tomb-scene';
     box.id = 'tombScene';
-    box.style.setProperty('--tomb-bg', "url('" + (done ? 'assets/tomb/tomb-after.webp' : 'assets/tomb/tomb-before.webp') + "')");
+    box.style.setProperty('--tomb-bg', "url('" + (done ? 'assets/tomb/tomb-after.jpg' : 'assets/tomb/tomb-before.jpg') + "')");
     box.innerHTML =
       '<div class="tomb-scene__bg"></div>' +
       '<div class="tomb-scene__frame">' +
-        '<img class="tomb-scene__img" id="tombSceneImg" src="' + (done ? 'assets/tomb/tomb-after.webp' : 'assets/tomb/tomb-before.webp') + '" alt="太昊伏羲陵">' +
+        '<img class="tomb-scene__img" id="tombSceneImg" src="' + (done ? 'assets/tomb/tomb-after.jpg' : 'assets/tomb/tomb-before.jpg') + '" alt="太昊伏羲陵">' +
         '<button class="tomb-scene__altar" type="button" id="tombAltar" aria-label="伏羲陵墓"></button>' +
       '</div>' +
       '<p class="tomb-scene__hint" id="tombSceneHint">' + (done ? '已上香 · 点香炉查看' : '点击香炉 · 上香祭陵') + '</p>' +
@@ -5524,8 +5524,8 @@ var bagBtn = $('#bagBtn');
     var sc = document.getElementById('tombScene');
     if (sc) {
       var im = sc.querySelector('.tomb-scene__img');
-      if (im) im.src = 'assets/tomb/tomb-after.webp';
-      sc.style.setProperty('--tomb-bg', "url('assets/tomb/tomb-after.webp')");
+      if (im) im.src = 'assets/tomb/tomb-after.jpg';
+      sc.style.setProperty('--tomb-bg', "url('assets/tomb/tomb-after.jpg')");
       var hint = document.getElementById('tombSceneHint');
       if (hint) hint.textContent = '已上香 · 点香炉查看';
     }
@@ -5600,10 +5600,10 @@ var bagBtn = $('#bagBtn');
      通天殿：供奉
      ============================================================ */
   var TONGTIAN_OFFERS = [
-    { id: 'flower', name: '花束', src: 'assets/tongtian/offer-flower.webp', cls: 'tongtian-scene__card--flower' },
-    { id: 'pastry', name: '点心', src: 'assets/tongtian/offer-pastry.webp', cls: '' },
-    { id: 'bun', name: '供饼', src: 'assets/tongtian/offer-bun.webp', cls: '' },
-    { id: 'fruit', name: '果盘', src: 'assets/tongtian/offer-fruit.webp', cls: '' },
+    { id: 'flower', name: '花束', src: 'assets/tongtian/offer-flower.png', cls: 'tongtian-scene__card--flower' },
+    { id: 'pastry', name: '点心', src: 'assets/tongtian/offer-pastry.png', cls: '' },
+    { id: 'bun', name: '供饼', src: 'assets/tongtian/offer-bun.png', cls: '' },
+    { id: 'fruit', name: '果盘', src: 'assets/tongtian/offer-fruit.png', cls: '' },
     { id: 'grain', name: '五谷', src: 'assets/tongtian/offer-grain.webp', cls: '' },
     { id: 'huamo', name: '花馍', src: 'assets/tongtian/offer-huamo.webp', cls: '' },
     { id: 'mahua', name: '麻花', src: 'assets/tongtian/offer-mahua.webp', cls: '' },
@@ -5627,7 +5627,7 @@ var bagBtn = $('#bagBtn');
     box.innerHTML =
       '<div class="tongtian-scene__bg"></div>' +
       '<div class="tongtian-scene__frame">' +
-        '<img class="tongtian-scene__img" src="assets/tongtian/hall-v2.webp" alt="通天殿伏羲像与供台">' +
+        '<img class="tongtian-scene__img" src="assets/tongtian/hall.jpg" alt="通天殿伏羲像与供台">' +
         '<div class="tongtian-scene__table" id="tongtianTable"><span class="tongtian-scene__table-hint">点击供台 · 供奉贡品</span></div>' +
         '<div class="tongtian-scene__slots">' + slotsHtml + '</div>' +
       '</div>' +

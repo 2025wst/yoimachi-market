@@ -6462,4 +6462,4 @@ html.is-ios .far-roofs { filter: none !important; }
 
 /* ===== 新版封面（1152x2048 完整海报）：完整显示 + 热区对齐图上的「游览」按钮 ===== */
 .intro-start__img { object-fit: contain !important; object-position: center center !important; }
-.intro-start__hot { left: 28.9% !important; top: 83.8% !important; width: 42.4% !important; height: 6.2% !important; }
+.intro-start__hot { left: 28.9%; top: 83.8%; width: 42.4%; height: 6.2%; }

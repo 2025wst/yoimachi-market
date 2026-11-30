@@ -369,6 +369,14 @@
           });
           mv.addEventListener('error', function () { if (mBox) mBox.classList.remove('is-playing'); });
         }
+        // 开场期已经预热在播（playing 事件发生在挂上淡入钩子之前），进街时直接切成视频画面
+        try {
+          var mBox2 = document.getElementById('market2d');
+          if (mBox2 && !mv.paused && mv.currentTime > 0.05 && !mv.error) {
+            mv.__everPlayed = true;
+            mBox2.classList.add('is-playing');
+          }
+        } catch (e) {}
         try {
           var mp = mv.play();
           if (mp && mp.catch) mp.catch(function () { armVideoRetry(mv); });

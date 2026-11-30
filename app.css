@@ -6440,7 +6440,7 @@ html.is-ios .far-roofs { filter: none !important; }
 
 /* 泥泥狗工坊：五色·纹饰 介绍按钮 */
 .clay-shop2__intro-btn {
-  position: absolute; left: 3%; top: 2.4%; z-index: 7;
+  position: absolute; left: 3%; top: 22%; z-index: 12;
   padding: 6px 14px; border-radius: 999px; cursor: pointer;
   border: 1px solid rgba(120, 88, 52, .45);
   background: rgba(252, 244, 228, .88);

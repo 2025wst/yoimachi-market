@@ -355,8 +355,19 @@
         if (!mv.__fadeHooked) {
           mv.__fadeHooked = true;
           var mBox = document.getElementById('market2d');
-          mv.addEventListener('playing', function () { if (mBox) mBox.classList.add('is-playing'); });
-          mv.addEventListener('waiting', function () { if (mBox) mBox.classList.remove('is-playing'); });
+          // 第一次真正出画面后，就切到视频；之后即使短暂缓冲（waiting/stalled）也保持视频画面，
+          // 否则海报会被反复盖回来，看起来像“街道是静态的”
+          mv.addEventListener('playing', function () {
+            mv.__everPlayed = true;
+            if (mBox) mBox.classList.add('is-playing');
+          });
+          mv.addEventListener('waiting', function () {
+            if (mv.__everPlayed && !mv.error && mBox) mBox.classList.add('is-playing');
+          });
+          mv.addEventListener('stalled', function () {
+            if (mv.__everPlayed && !mv.error && mBox) mBox.classList.add('is-playing');
+          });
+          mv.addEventListener('error', function () { if (mBox) mBox.classList.remove('is-playing'); });
         }
         try {
           var mp = mv.play();

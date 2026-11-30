@@ -727,10 +727,41 @@
   function preloadNextStreetVideo() {
     try {
       var mv = document.getElementById('market2dImg');
-      if (!mv || mv.tagName !== 'VIDEO' || mv.getAttribute('src')) return;
+      if (!mv || mv.tagName !== 'VIDEO' || mv.getAttribute('src') || mv.__blobLoading) return;
       if (!mv.getAttribute('poster') && mv.dataset.poster) mv.setAttribute('poster', mv.dataset.poster);
-      mv.preload = 'auto';
-      mv.setAttribute('src', preferLowVideo() ? lowSrcOf(mv.dataset.src) : mv.dataset.src);
+      if (!mv.dataset.src) return;
+      var want = preferLowVideo() ? lowSrcOf(mv.dataset.src) : mv.dataset.src;
+      // 开场动画期间就把第二幕街景整段下到本地（Blob），这样进街时不是“先静态、等缓冲才动”
+      if (!('fetch' in window) || !window.URL || !URL.createObjectURL) {
+        mv.preload = 'auto';
+        mv.setAttribute('src', want);
+        return;
+      }
+      mv.__blobLoading = true;
+      var progressive = false;
+      var fallback = function () {
+        if (progressive) return;
+        progressive = true;
+        try {
+          mv.preload = 'auto';
+          if (!mv.getAttribute('src')) mv.setAttribute('src', want);
+        } catch (e) {}
+      };
+      var timer = setTimeout(fallback, 7000); // 网太慢：先用流式播，别让玩家干等
+      fetch(want, { credentials: 'same-origin' }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.blob();
+      }).then(function (blob) {
+        clearTimeout(timer);
+        if (progressive || mv.currentSrc) return; // 已经开始流式播放，就不换源，避免闪一下
+        try {
+          var url = URL.createObjectURL(blob);
+          mv.__blobUrl = url;
+          mv.preload = 'auto';
+          mv.setAttribute('src', url);
+          mv.load();
+        } catch (e) { fallback(); }
+      }).catch(function () { clearTimeout(timer); fallback(); });
     } catch (e) {}
   }
   function playIntroVideo() {

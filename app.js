@@ -4305,7 +4305,7 @@ var bagBtn = $('#bagBtn');
     shopStage.innerHTML =
       '<div class="clay-shop2">' +
         '<div class="clay-shop2__frame">' +
-          '<img class="clay-shop2__img" src="assets/clay-shop-web.webp" alt="泥泥狗工坊">' +
+          '<img class="clay-shop2__img" src="assets/clay-shop-web.webp" alt="泥泥狗工坊" decoding="async" fetchpriority="high">' +
           '<button class="clay-shop2__intro-btn" type="button" id="clayIntroBtn">五色 · 纹饰</button>' +
           dogs +
           '<div class="clay-shop2__info" id="clayShopInfo" hidden>' +

@@ -4509,7 +4509,7 @@ var bagBtn = $('#bagBtn');
           }
           var ns = document.getElementById('nextStep'); if (ns) ns.remove();
         } catch (e) {}
-        toast('泥泥狗挂件 · 已放入背包');
+        toast(has('sachet') ? '泥泥狗挂件 · 已放入背包，点午朝门继续' : '泥泥狗挂件 · 已放入背包');
       }, 360);
     }
     if (btn) {

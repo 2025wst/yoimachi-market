@@ -6485,7 +6485,7 @@ html.is-ios .far-roofs { filter: none !important; }
     position: absolute;
     inset: -6%;
     z-index: 0;
-    background: url("assets/market2d-street-poster-v2.jpg") center center / cover no-repeat;
+    background: url("assets/market2d-street-poster-v2.jpg") center center / 100% 100% no-repeat;
     filter: blur(30px) brightness(.78) saturate(.92);
     transform: scale(1.06);
     pointer-events: none;

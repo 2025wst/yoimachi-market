@@ -1377,6 +1377,23 @@
     el.style.height = Math.round(rect.h * dispH + padY * 2) + 'px';
   }
   window.__layoutCoverHot = layoutCoverHot;
+  // 桌面端第二幕：视频按 contain 完整显示，热区也要按 contain 换算
+  function layoutFitHot(el, imgW, imgH, rect, padRatio) {
+    if (!el) return;
+    var W = window.innerWidth, H = window.innerHeight;
+    var scale = Math.min(W / imgW, H / imgH);
+    var dispW = imgW * scale, dispH = imgH * scale;
+    var offX = (W - dispW) / 2, offY = (H - dispH) / 2;
+    var pad = (padRatio || 0) * scale;
+    var padX = pad * imgW, padY = pad * imgH;
+    el.style.position = 'absolute';
+    el.style.left = Math.round(offX + rect.l * dispW - padX) + 'px';
+    el.style.top = Math.round(offY + rect.t * dispH - padY) + 'px';
+    el.style.width = Math.round(rect.w * dispW + padX * 2) + 'px';
+    el.style.height = Math.round(rect.h * dispH + padY * 2) + 'px';
+  }
+  window.__layoutFitHot = layoutFitHot;
+
 
   // 第二幕街景：两家店铺热区按新图坐标换算（图 1152x2048）
   var MARKET_SHOPS = [
@@ -1386,11 +1403,12 @@
   function layoutMarketShops() {
     var host = document.querySelector('.act--2');
     if (!host) return;
+    var desktop = window.innerWidth >= 901;
     MARKET_SHOPS.forEach(function (item) {
       var el = document.querySelector(item.sel);
-      if (!el || !window.__layoutCoverHot) return;
-      var r = item.rect;
-      layoutCoverHot(el, 1152, 2048, r, 0);
+      if (!el) return;
+      if (desktop && window.__layoutFitHot) window.__layoutFitHot(el, 1152, 2048, item.rect, 0);
+      else if (window.__layoutCoverHot) window.__layoutCoverHot(el, 1152, 2048, item.rect, 0);
     });
   }
   window.__layoutMarketShops = layoutMarketShops;
@@ -4478,8 +4496,21 @@ var bagBtn = $('#bagBtn');
       completeTask('sugar');
       renderBag();
       updateHUD();
-      setTimeout(function () { if (window.__showStreetNext) window.__showStreetNext(); }, 420);
-      toast('泥泥狗挂件 · 已放入背包');
+      // 收下挂件后直接回到第三幕街景，不再弹「下一步」按钮
+      setTimeout(function () {
+        try {
+          if (typeof closeShopDetail === 'function') closeShopDetail();
+          else {
+            var sd = document.getElementById('shopDetail');
+            if (sd) { sd.classList.remove('is-open', 'is-immersive', 'is-clay', 'is-tiger'); sd.setAttribute('aria-hidden', 'true'); }
+            var a3 = document.querySelector('.act--3'); if (a3) a3.classList.remove('is-shop-open', 'is-entering-shop');
+            if (app) app.classList.remove('is-detail');
+            resumeStreetVideo();
+          }
+          var ns = document.getElementById('nextStep'); if (ns) ns.remove();
+        } catch (e) {}
+        toast('泥泥狗挂件 · 已放入背包');
+      }, 360);
     }
     if (btn) {
       btn.addEventListener('click', finishCheckin);

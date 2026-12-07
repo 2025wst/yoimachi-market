@@ -6476,3 +6476,28 @@ html.is-ios .far-roofs { filter: none !important; }
   .clay-checkin__img { object-fit: contain !important; object-position: center center !important; }
 }
 .clay-checkin__hot { z-index: 6 !important; }
+
+/* ===== 桌面（≥901px）第二幕：竖版街景完整显示（不裁切、不放大糊），两侧用同图模糊填充 ===== */
+.market2d__fill { display: none; }
+@media (min-width: 901px) {
+  .act--2 .market2d__fill {
+    display: block;
+    position: absolute;
+    inset: -6%;
+    z-index: 0;
+    background: url("assets/market2d-street-poster-v2.jpg") center center / cover no-repeat;
+    filter: blur(30px) brightness(.78) saturate(.92);
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+  .act--2 .market2d__img,
+  .act--2 .market2d__poster {
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+    z-index: 1;
+  }
+}

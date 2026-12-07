@@ -6492,6 +6492,7 @@ html.is-ios .far-roofs { filter: none !important; }
   }
   .act--2 .market2d__img,
   .act--2 .market2d__poster {
+    background: transparent !important;
     inset: 0 !important;
     width: 100% !important;
     height: 100% !important;

@@ -329,6 +329,16 @@
     if (n === 4) { renderSpots(); preloadNow(ACT4_IMAGES); }
     if (n === 2) preloadNow(ACT2_IMAGES);
     if (n === 3) preloadNow(ACT3_IMAGES);
+    if (n === 3) {
+      // 提前解码泥泥狗工坊图/打卡图（解码是手机端首开卡顿的主要来源）
+      try {
+        ['assets/clay-shop-web.webp', 'assets/clay/clay-checkin-bg.webp'].forEach(function (src) {
+          var im = new Image();
+          im.src = src;
+          if (im.decode) im.decode().catch(function () {});
+        });
+      } catch (e) {}
+    }
     var iv = document.getElementById('inner2dVideo');
     if (iv) {
       if (String(n) === '3') {

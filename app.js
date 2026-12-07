@@ -1427,7 +1427,7 @@
     'assets/tiger/jigsaw/6.jpg', 'assets/tiger/jigsaw/7.jpg', 'assets/tiger/jigsaw/8.jpg',
     'assets/tiger/plush-source.jpg', 'assets/bun/bun-main.jpg'
   ];
-  var ACT3_IMAGES = ['assets/clay-shop-web.webp', 'assets/gate-closeup.jpg',
+  var ACT3_IMAGES = ['assets/clay-shop-web.webp', 'assets/clay/clay-checkin-bg.webp', 'assets/gate-closeup.jpg',
     'assets/gate-door-left.jpg', 'assets/gate-door-right.jpg'];
   var ACT4_IMAGES = [
     'assets/beilin/stele.webp', 'assets/beilin/pavilion.webp',
@@ -4437,9 +4437,30 @@ var bagBtn = $('#bagBtn');
     document.body.appendChild(box);
     var _gb = document.getElementById('globalBack');
     if (_gb) _gb.style.display = 'none';
-    if (window.__layoutCoverHot) window.__layoutCoverHot(document.getElementById('clayCheckinBtn'), 1152, 2048, { l: 0.2535, t: 0.7861, w: 0.5026, h: 0.0781 }, 0.010);
+    // 打卡页按钮：竖屏用 cover、横屏/桌面用 contain，和图片的显示方式保持一致（否则桌面按钮会跑到屏幕外）
+    function layoutClayCheckinHot() {
+      var b = document.getElementById('clayCheckinBtn');
+      if (!b) return;
+      var iw = 1152, ih = 2048;
+      var W = window.innerWidth, H = window.innerHeight;
+      var cover = (W / H) <= (iw / ih);
+      var scale = cover ? Math.max(W / iw, H / ih) : Math.min(W / iw, H / ih);
+      var dispW = iw * scale, dispH = ih * scale;
+      var offX = (W - dispW) / 2, offY = (H - dispH) / 2;
+      var r = { l: 0.2535, t: 0.7861, w: 0.5026, h: 0.0781 };
+      var padX = iw * 0.012 * scale, padY = ih * 0.010 * scale;
+      b.style.left = Math.round(offX + r.l * dispW - padX) + 'px';
+      b.style.top = Math.round(offY + r.t * dispH - padY) + 'px';
+      b.style.width = Math.round(r.w * dispW + padX * 2) + 'px';
+      b.style.height = Math.round(r.h * dispH + padY * 2) + 'px';
+    }
+    layoutClayCheckinHot();
+    window.__layoutClayCheckinHot = layoutClayCheckinHot;
+    window.addEventListener('resize', layoutClayCheckinHot);
+    window.addEventListener('orientationchange', function () { setTimeout(layoutClayCheckinHot, 160); });
     var btn = document.getElementById('clayCheckinBtn');
-    if (btn) btn.addEventListener('click', function () {
+    function finishCheckin() {
+      if (!box.parentNode) return;
       box.remove();
       if (_gb && currentAct !== 1) _gb.style.display = '';
       state.sugar = {};
@@ -4449,7 +4470,11 @@ var bagBtn = $('#bagBtn');
       updateHUD();
       setTimeout(function () { if (window.__showStreetNext) window.__showStreetNext(); }, 420);
       toast('泥泥狗挂件 · 已放入背包');
-    });
+    }
+    if (btn) {
+      btn.addEventListener('click', finishCheckin);
+      btn.addEventListener('touchend', function (e) { e.preventDefault(); finishCheckin(); }, { passive: false });
+    }
   }
 
   function clayTexture() {

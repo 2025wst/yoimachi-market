@@ -6469,3 +6469,10 @@ html.is-ios .far-roofs { filter: none !important; }
 .intro-start__img { opacity: 0; transition: opacity .4s ease; }
 .intro-start__img.is-loaded { opacity: 1; }
 .intro-start__img[src] { -webkit-user-drag: none; }
+
+/* ===== 桌面/横屏：打卡图完整显示（contain），热区按同一几何换算 ===== */
+@media (min-aspect-ratio: 1152/2048) {
+  .clay-checkin { background: #f3e6cc !important; }
+  .clay-checkin__img { object-fit: contain !important; object-position: center center !important; }
+}
+.clay-checkin__hot { z-index: 6 !important; }
